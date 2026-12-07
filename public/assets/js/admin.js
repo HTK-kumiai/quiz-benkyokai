@@ -504,9 +504,11 @@ async function fetchBundledQuestionsForCategory(catId) {
     const response = await fetch(`${cat.fileUrl}?v=${Date.now()}`, { cache: "no-store" });
     if (!response.ok) throw new Error(`Gagal memuat ${cat.filename}: HTTP ${response.status}`);
     const loadedQuestions = await response.json();
-    if (!Array.isArray(loadedQuestions) || loadedQuestions.length === 0) {
-        throw new Error(`File ${cat.filename} kosong atau tidak valid.`);
+    if (!Array.isArray(loadedQuestions)) {
+        throw new Error(`File ${cat.filename} tidak valid.`);
     }
+    // Kategori yang belum ada soalnya memang file-nya kosong ([]).
+    // Itu bukan error: pemanggil yang memutuskan mau melewatinya.
     return normalizeQuestions(loadedQuestions);
 }
 
@@ -575,13 +577,39 @@ async function publishLocalQuestionBanks() {
     }
     try {
         let total = 0;
+        const synced = [];
+        const skipped = [];
+        const failed = [];
+        // Satu kategori gagal/kosong tidak boleh menghentikan kategori lain,
+        // dan hasil tiap kategori dilaporkan supaya jelas mana yang sudah
+        // tersinkron, mana yang dilewati, dan mana yang gagal.
         for (const category of categoryList) {
-            const staticQuestions = await fetchBundledQuestionsForCategory(category.id);
-            localStorage.setItem(category.storageKey, JSON.stringify(staticQuestions));
-            total += await replaceQuestionBank(category.id, staticQuestions);
+            button.textContent = `☁️ Menerbitkan ${category.id}...`;
+            try {
+                const staticQuestions = await fetchBundledQuestionsForCategory(category.id);
+                if (staticQuestions.length === 0) {
+                    skipped.push(category.id);
+                    continue;
+                }
+                localStorage.setItem(category.storageKey, JSON.stringify(staticQuestions));
+                const count = await replaceQuestionBank(category.id, staticQuestions);
+                total += count;
+                synced.push(`${category.id} (${count} soal)`);
+            } catch (err) {
+                failed.push(`${category.id}: ${err.message}`);
+            }
         }
         await switchAdminCategory(currentAdminCategory);
-        showToast(`✅ Semua bidang tersimpan ke Supabase (${total} soal).`);
+        const report = [
+            failed.length === 0
+                ? `✅ Sinkronisasi selesai: ${total} soal tersimpan ke Supabase.`
+                : `⚠️ Sinkronisasi selesai sebagian: ${total} soal tersimpan, ${failed.length} bidang gagal.`,
+            "",
+            `Tersinkron (${synced.length}): ${synced.join(", ") || "-"}`,
+            `Dilewati karena belum ada soal (${skipped.length}): ${skipped.join(", ") || "-"}`,
+            `Gagal (${failed.length}): ${failed.join("; ") || "-"}`,
+        ].join("\n");
+        alert(report);
     } catch (err) {
         showToast(`❌ Sinkronisasi gagal: ${err.message}`);
     } finally {
