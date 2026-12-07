@@ -14,7 +14,8 @@
 1. Buat atau perbarui file `data/question-bank/questions-<category-id>.json` (di luar `public/`; soal disajikan lewat API Worker berlogin). Struktur tiap soal:
    - `id`: nomor urut integer mulai dari 1 dalam kategori tersebut
    - `level`: biasanya `shokyu` kecuali sumber menyatakan level lain
-   - `year`: tahun soal
+   - `year`: tahun soal (angka, atau `null` bila tidak diketahui)
+   - `variant`: opsional, set dalam tahun yang sama, mis. `"1"` dan `"2"` untuk label 2023-1 dan 2023-2; kosongkan bila cuma satu set
    - `question`: teks Jepang asli
    - `reading`: romaji hasil konfirmasi
    - `image`: string kosong jika tidak ada gambar

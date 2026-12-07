@@ -452,6 +452,7 @@ function normalizeQuestions(loadedQuestions) {
         id: q.id || idx + 1,
         level: q.level || "shokyu",
         year: q.year ? Number(q.year) : null,
+        variant: q.variant || null,
         question: q.question || "",
         reading: q.reading || "",
         translation: q.translation || q.explanation || "",
@@ -489,7 +490,7 @@ function renderTable() {
 
     const filtered = questions.filter((q) => {
         if (filterLevel !== "all" && (q.level || "shokyu") !== filterLevel) return false;
-        if (filterYear !== "all" && String(q.year) !== filterYear) return false;
+        if (filterYear !== "all" && questionSetKey(q) !== filterYear) return false;
         if (filterAnswer !== "all" && q.answer !== filterAnswer) return false;
         if (searchVal) {
             return String(q.id).includes(searchVal) ||
@@ -517,7 +518,7 @@ function renderTable() {
         tr.innerHTML = `
             <td class="td-id">#${q.id}</td>
             <td><div class="td-question">${escapeHtml(q.question)}</div>${q.image ? `<div class="table-img-badge"><img class="table-img-thumb" src="${escapeHtml(q.image)}" alt="thumb" onerror="this.style.display='none'" /> 🖼️ Gambar</div>` : ""}${q.reading ? `<div class="reading-subtext">${escapeHtml(q.reading)}</div>` : ""}${q.translation ? `<div class="explanation-subtext"><strong>Terjemahan:</strong> ${escapeHtml(q.translation)}</div>` : ""}${q.explanation ? `<div class="explanation-subtext"><strong>Alasan:</strong> ${escapeHtml(q.explanation)}</div>` : ""}</td>
-            <td>${q.level === "senmonkyu" ? '<span style="display:inline-block;padding:3px 8px;border-radius:6px;background:#fef3c7;color:#92400e;font-weight:700;font-size:0.78rem;margin-bottom:4px;">⭐ 専門級</span>' : '<span style="display:inline-block;padding:3px 8px;border-radius:6px;background:#e0e7ff;color:#3730a3;font-weight:700;font-size:0.78rem;margin-bottom:4px;">🔰 初級</span>'}<div style="margin-top:6px;"><span style="display:inline-block;padding:2px 8px;border-radius:6px;background:#f1f5f9;color:#475569;font-weight:600;font-size:0.78rem;">📅 ${q.year || "Tahun ?"}</span></div></td>
+            <td>${q.level === "senmonkyu" ? '<span style="display:inline-block;padding:3px 8px;border-radius:6px;background:#fef3c7;color:#92400e;font-weight:700;font-size:0.78rem;margin-bottom:4px;">⭐ 専門級</span>' : '<span style="display:inline-block;padding:3px 8px;border-radius:6px;background:#e0e7ff;color:#3730a3;font-weight:700;font-size:0.78rem;margin-bottom:4px;">🔰 初級</span>'}<div style="margin-top:6px;"><span style="display:inline-block;padding:2px 8px;border-radius:6px;background:#f1f5f9;color:#475569;font-weight:600;font-size:0.78rem;">📅 ${questionSetKey(q) || "Tahun ?"}</span></div></td>
             <td>${isTrue ? '<span class="badge-answer true">○ BENAR</span>' : '<span class="badge-answer false">✕ SALAH</span>'}</td>
             <td><span style="color:#64748b;font-size:0.82rem;">Read-only</span></td>`;
         tbody.appendChild(tr);
@@ -581,26 +582,34 @@ function exportQuestionsJSON() {
 
 
 
+function questionSetKey(q) {
+    if (!q.year) return null;
+    return q.variant ? `${q.year}-${q.variant}` : String(q.year);
+}
+
+function compareSetKeys(a, b) {
+    const [yearA, variantA = ""] = a.split("-");
+    const [yearB, variantB = ""] = b.split("-");
+    if (Number(yearA) !== Number(yearB)) return Number(yearB) - Number(yearA);
+    return variantA.localeCompare(variantB, undefined, { numeric: true });
+}
+
 function populateYearFilter() {
     const filterYear = document.getElementById("filter-year");
     if (!filterYear) return;
     const currentSelected = filterYear.value;
     const yearsSet = new Set();
     questions.forEach((q) => {
-        if (q.year) yearsSet.add(Number(q.year));
+        const key = questionSetKey(q);
+        if (key) yearsSet.add(key);
     });
-    if (yearsSet.size === 0) {
-        yearsSet.add(2024);
-        yearsSet.add(2023);
-        yearsSet.add(2022);
-    }
-    const sortedYears = Array.from(yearsSet).sort((a, b) => b - a);
+    const sortedYears = Array.from(yearsSet).sort(compareSetKeys);
     filterYear.innerHTML = '<option value="all">Semua Tahun</option>';
     sortedYears.forEach((yr) => {
         const opt = document.createElement("option");
-        opt.value = String(yr);
+        opt.value = yr;
         opt.textContent = `Tahun ${yr}`;
-        if (String(yr) === currentSelected) opt.selected = true;
+        if (yr === currentSelected) opt.selected = true;
         filterYear.appendChild(opt);
     });
 }
