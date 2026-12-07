@@ -1,1 +1,222 @@
-[]
+[
+  {
+    "id": 1,
+    "level": "shokyu",
+    "year": null,
+    "question": "プラスチックせいけい　で　ざいりょうを　とかす　おんどは　100℃より　ひくいです。",
+    "reading": "Purasuchikku seikei de zairyou wo tokasu ondo wa hyaku do yori hikui desu.",
+    "translation": "Pada pencetakan plastik, suhu untuk melelehkan bahan lebih rendah dari 100°C.",
+    "image": "",
+    "answer": "×",
+    "explanation": "Suhu leleh bahan plastik umumnya jauh di atas 100°C; suhu silinder biasanya sekitar 180–300°C tergantung jenis resin."
+  },
+  {
+    "id": 2,
+    "level": "shokyu",
+    "year": null,
+    "question": "かながたおんど　は　シリンダおんど　よりも　ひくくします。",
+    "reading": "Kanagata ondo wa shirinda ondo yori mo hikuku shimasu.",
+    "translation": "Suhu cetakan dibuat lebih rendah daripada suhu silinder.",
+    "image": "",
+    "answer": "○",
+    "explanation": "Cetakan dijaga lebih dingin dari silinder agar resin yang disuntikkan mendingin dan mengeras di dalam cetakan."
+  },
+  {
+    "id": 3,
+    "level": "shokyu",
+    "year": null,
+    "question": "かたじめあつが　ちいさすぎると　せいけいひん　に　バリが　でやすく　なります。",
+    "reading": "Katajimeatsu ga chiisasugiru to seikeihin ni bari ga deyasuku narimasu.",
+    "translation": "Jika tekanan penjepit cetakan terlalu kecil, produk cetakan mudah mengalami burr (bari).",
+    "image": "",
+    "answer": "○",
+    "explanation": "Tekanan jepit yang kurang membuat cetakan sedikit terbuka saat injeksi, sehingga resin bocor dan membentuk burr."
+  },
+  {
+    "id": 4,
+    "level": "shokyu",
+    "year": null,
+    "question": "スクリューは　いあつとは　しゅしゅつあつりょく　の　ことです。",
+    "reading": "Sukuryuu no haiatsu to wa shashutsu atsuryoku no koto desu.",
+    "translation": "Tekanan balik (back pressure) sekrup adalah tekanan injeksi.",
+    "image": "",
+    "answer": "×",
+    "explanation": "Back pressure adalah tekanan yang menahan mundurnya sekrup saat plastisasi, berbeda dari tekanan injeksi yang mendorong resin ke cetakan."
+  },
+  {
+    "id": 5,
+    "level": "shokyu",
+    "year": null,
+    "question": "ほあつじかん　は　しゃしゅつじかん　よりも　ながいです。",
+    "reading": "Hoatsu jikan wa shashutsu jikan yori mo nagai desu.",
+    "translation": "Waktu penahanan tekanan (holding time) lebih lama daripada waktu injeksi.",
+    "image": "",
+    "answer": "○",
+    "explanation": "Holding time umumnya lebih lama dari waktu injeksi agar resin mengisi dan memadat sempurna sebelum gate membeku."
+  },
+  {
+    "id": 6,
+    "level": "shokyu",
+    "year": null,
+    "question": "ながれ　の　わるい　ざいりょう　を　せいけいする　ときは　シリンダおんど　を　たかく　すると　よいです。",
+    "reading": "Nagare no warui zairyou wo seikei suru toki wa shirinda ondo wo takaku suru to yoi desu.",
+    "translation": "Saat mencetak bahan yang alirannya buruk, sebaiknya suhu silinder dinaikkan.",
+    "image": "",
+    "answer": "○",
+    "explanation": "Suhu silinder yang lebih tinggi menurunkan kekentalan resin sehingga aliran ke cetakan lebih lancar."
+  },
+  {
+    "id": 7,
+    "level": "shokyu",
+    "year": null,
+    "question": "ゲートしあげ　には　ニッパ　も　つかいます。",
+    "reading": "Geeto shiage ni wa nippa mo tsukaimasu.",
+    "translation": "Untuk finishing gate, tang potong (nipper) juga digunakan.",
+    "image": "",
+    "answer": "○",
+    "explanation": "Sisa gate pada produk dipotong dan dirapikan antara lain dengan nipper."
+  },
+  {
+    "id": 8,
+    "level": "shokyu",
+    "year": null,
+    "question": "ABSじゅしせいけいひん　には　あなあけは　できません。",
+    "reading": "ABS jushi seikeihin ni wa anaake wa dekimasen.",
+    "translation": "Produk cetakan resin ABS tidak dapat dilubangi.",
+    "image": "",
+    "answer": "×",
+    "explanation": "Produk ABS bisa dilubangi dengan bor dan alat potong lain seperti plastik pada umumnya."
+  },
+  {
+    "id": 9,
+    "level": "shokyu",
+    "year": null,
+    "question": "せいけいひんの　つやだしを　するときは　やわらかい　バフ　を　つかいます。",
+    "reading": "Seikeihin no tsuyadashi wo suru toki wa yawarakai bafu wo tsukaimasu.",
+    "translation": "Saat mengilapkan produk cetakan, digunakan buff yang lembut.",
+    "image": "",
+    "answer": "○",
+    "explanation": "Buff lembut dipakai agar permukaan produk mengilap tanpa tergores."
+  },
+  {
+    "id": 10,
+    "level": "shokyu",
+    "year": null,
+    "question": "せいけいひん　すんぽう　は　かながたすんぽう　より　おおきく　なります。",
+    "reading": "Seikeihin sunpou wa kanagata sunpou yori ookiku narimasu.",
+    "translation": "Dimensi produk cetakan menjadi lebih besar daripada dimensi cetakan.",
+    "image": "",
+    "answer": "×",
+    "explanation": "Produk menyusut saat mendingin, jadi dimensinya lebih kecil dari rongga cetakan."
+  },
+  {
+    "id": 11,
+    "level": "shokyu",
+    "year": null,
+    "question": "50.5　+0.15ｍｍ　とは　50.4ｍｍ～50.65ｍｍを　あらわしています。",
+    "reading": "Gojuu ten go purasu zero ten ichi go mirimeetoru to wa gojuu ten yon mirimeetoru kara gojuu ten roku go mirimeetoru wo arawashite imasu.",
+    "translation": "50,5 +0,15 mm menunjukkan rentang 50,4 mm sampai 50,65 mm.",
+    "image": "",
+    "answer": "×",
+    "explanation": "50,5 +0,15 berarti batas bawah 50,5 mm dan batas atas 50,65 mm, bukan mulai 50,4 mm."
+  },
+  {
+    "id": 12,
+    "level": "shokyu",
+    "year": null,
+    "question": "ずめんすんぽう　が18.3 ± 0.25ｍｍ　のときは　18.05ｍｍ　のせいひん　は　ごうかくひん　です。",
+    "reading": "Zumen sunpou ga juu hachi ten san purasu mainasu zero ten ni go mirimeetoru no toki wa juu hachi ten zero go mirimeetoru no seihin wa goukakuhin desu.",
+    "translation": "Jika dimensi gambar 18,3 ± 0,25 mm, produk 18,05 mm adalah produk yang lulus.",
+    "image": "",
+    "answer": "○",
+    "explanation": "Rentang yang diizinkan 18,05–18,55 mm, jadi 18,05 mm tepat di batas bawah dan masih lulus."
+  },
+  {
+    "id": 13,
+    "level": "shokyu",
+    "year": null,
+    "question": "せいけいひん　は24じかん　たってから　そくてい　するのが　よいです。",
+    "reading": "Seikeihin wa nijuuyon jikan tatte kara sokutei suru no ga yoi desu.",
+    "translation": "Produk cetakan sebaiknya diukur setelah lewat 24 jam.",
+    "image": "",
+    "answer": "○",
+    "explanation": "Setelah 24 jam penyusutan dan suhu produk stabil, sehingga hasil pengukuran lebih akurat."
+  },
+  {
+    "id": 14,
+    "level": "shokyu",
+    "year": null,
+    "question": "ノギスで　せいけいひん　を　そくていするときは　つよく　もの　を　はさんで　めもり　を　よみとります。",
+    "reading": "Nogisu de seikeihin wo sokutei suru toki wa tsuyoku mono wo hasande memori wo yomitomimasu.",
+    "translation": "Saat mengukur produk cetakan dengan jangka sorong, benda dijepit kuat-kuat lalu skalanya dibaca.",
+    "image": "",
+    "answer": "×",
+    "explanation": "Jangka sorong harus menjepit dengan ringan; jepitan kuat merusak produk plastik dan membuat ukuran tidak akurat."
+  },
+  {
+    "id": 15,
+    "level": "shokyu",
+    "year": null,
+    "question": "ポリスチレン　の　せいけいひん　は　もえません。",
+    "reading": "Porisuchiren no seikeihin wa moemasen.",
+    "translation": "Produk cetakan polistirena tidak terbakar.",
+    "image": "",
+    "answer": "×",
+    "explanation": "Polistirena mudah terbakar dan meleleh saat terkena api."
+  },
+  {
+    "id": 16,
+    "level": "shokyu",
+    "year": null,
+    "question": "ペレット　とは　せいけいざいりょう　の　つぶの　ことです。",
+    "reading": "Peretto to wa seikei zairyou no tsubu no koto desu.",
+    "translation": "Pelet adalah butiran bahan cetakan.",
+    "image": "",
+    "answer": "○",
+    "explanation": "Bahan resin untuk pencetakan berbentuk butiran kecil yang disebut pelet."
+  },
+  {
+    "id": 17,
+    "level": "shokyu",
+    "year": null,
+    "question": "ポリエチレンの　せいけいひん　は　かるくて　われにくいです。",
+    "reading": "Poriechiren no seikeihin wa karukute warinikui desu.",
+    "translation": "Produk cetakan polietilena ringan dan sulit pecah.",
+    "image": "",
+    "answer": "○",
+    "explanation": "Polietilena memang ringan dan ulet sehingga tidak mudah pecah."
+  },
+  {
+    "id": 18,
+    "level": "shokyu",
+    "year": null,
+    "question": "さぎょう　を　するときは　うごきやすければ　どのような　ふくそう　を　していても　よいです。",
+    "reading": "Sagyou wo suru toki wa ugokiyasukereba dono you na fukusou wo shite ite mo yoi desu.",
+    "translation": "Saat bekerja, pakaian apa pun boleh asalkan mudah bergerak.",
+    "image": "",
+    "answer": "×",
+    "explanation": "Saat bekerja wajib memakai pakaian kerja yang ditentukan demi keselamatan, bukan pakaian bebas."
+  },
+  {
+    "id": 19,
+    "level": "shokyu",
+    "year": null,
+    "question": "きかいを　つかう　ときには　てんけん　を　します。",
+    "reading": "Kikai wo tsukau toki ni wa tenken wo shimasu.",
+    "translation": "Saat menggunakan mesin, dilakukan pemeriksaan (tenken).",
+    "image": "",
+    "answer": "○",
+    "explanation": "Mesin harus diperiksa sebelum dan saat digunakan agar aman dan tidak rusak."
+  },
+  {
+    "id": 20,
+    "level": "shokyu",
+    "year": null,
+    "question": "フォークリフトで　ものを　はこぶときに　パレット　の　うえに　ひとが　のっていても　よいです。",
+    "reading": "Fookurifuto de mono wo hakobu toki ni paretto no ue ni hito ga notte ite mo yoi desu.",
+    "translation": "Saat mengangkut barang dengan forklift, orang boleh naik di atas palet.",
+    "image": "",
+    "answer": "×",
+    "explanation": "Naik di atas palet forklift sangat berbahaya dan dilarang."
+  }
+]
