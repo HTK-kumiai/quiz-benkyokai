@@ -2,7 +2,7 @@
   {
     "id": 1,
     "level": "shokyu",
-    "year": null,
+    "year": 2024,
     "question": "にほん の こくどめんせき の 20% が しんりん です。",
     "reading": "Nihon no kokudo menseki no nijuupaa sento ga shinrin desu.",
     "translation": "20% dari luas daratan Jepang adalah hutan.",
@@ -13,7 +13,7 @@
   {
     "id": 2,
     "level": "shokyu",
-    "year": null,
+    "year": 2024,
     "question": "もくざい は たんそ を こてい しています。",
     "reading": "Mokuzai wa tanso wo kotei shite imasu.",
     "translation": "Kayu mengikat/memfiksasi karbon.",
@@ -24,7 +24,7 @@
   {
     "id": 3,
     "level": "shokyu",
-    "year": null,
+    "year": 2024,
     "question": "せいざい こうじょう では まるた など の もくざい を かこう します。",
     "reading": "Seizai koujou de wa maruta nado no mokuzai wo kakou shimasu.",
     "translation": "Di pabrik penggergajian, kayu seperti log diproses.",
@@ -35,7 +35,7 @@
   {
     "id": 4,
     "level": "shokyu",
-    "year": null,
+    "year": 2024,
     "question": "せいざいひん は かぐよう に もっとも つかわれます。",
     "reading": "Seizaihin wa kagu you ni mottomo tsukawaremasu.",
     "translation": "Produk gergajian paling banyak digunakan untuk furnitur.",
@@ -46,7 +46,7 @@
   {
     "id": 5,
     "level": "shokyu",
-    "year": null,
+    "year": 2024,
     "question": "ちゅう の そざい とは けい が 14cm いじょう 30cm みまん の まるた です。",
     "reading": "Chuu no sozai to wa kei ga juu yon senchi ijou sanjuu senchi miman no maruta desu.",
     "translation": "Bahan baku ukuran sedang adalah log yang diameternya 14 cm atau lebih dan di bawah 30 cm.",
@@ -57,7 +57,7 @@
   {
     "id": 6,
     "level": "shokyu",
-    "year": null,
+    "year": 2024,
     "question": "みみすりざい とは まるた を はんぶんに わった ざい です。",
     "reading": "Mimisurizai to wa maruta wo hanbun ni watta zai desu.",
     "translation": "Kayu pinggiran adalah material yang diperoleh dengan membelah log menjadi dua.",
@@ -68,7 +68,7 @@
   {
     "id": 7,
     "level": "shokyu",
-    "year": null,
+    "year": 2024,
     "question": "くされぶし とは せいざいひん の ふし に くされ を ともなう もの です。",
     "reading": "Kusarebushi to wa seizaihin no fushi ni kusare wo tomonau mono desu.",
     "translation": "Mata kayu busuk adalah cacat yang menyertai kebusukan pada mata kayu produk gergajian.",
@@ -79,7 +79,7 @@
   {
     "id": 8,
     "level": "shokyu",
-    "year": null,
+    "year": 2024,
     "question": "こぐち われ とは もくざい の こぐちめん に できる われ です。",
     "reading": "Koguchi ware to wa mokuzai no koguchimen ni dekiru ware desu.",
     "translation": "Retak ujung adalah retakan yang terjadi pada permukaan ujung kayu.",
@@ -90,7 +90,7 @@
   {
     "id": 9,
     "level": "shokyu",
-    "year": null,
+    "year": 2024,
     "question": "たるき は こうぞうざい です。",
     "reading": "Taruki wa kouzouzai desu.",
     "translation": "Rafter adalah kayu struktural.",
@@ -101,7 +101,7 @@
   {
     "id": 10,
     "level": "shokyu",
-    "year": null,
+    "year": 2024,
     "question": "ぞうさくよう せいざい は いえ など の けんちくざい に つかわれます。",
     "reading": "Zousaku you seizai wa ie nado no kenchikuzai ni tsukawaremasu.",
     "translation": "Kayu gergajian untuk dekorasi/pengerjaan digunakan untuk bahan bangunan seperti rumah.",
@@ -112,7 +112,7 @@
   {
     "id": 11,
     "level": "shokyu",
-    "year": null,
+    "year": 2024,
     "question": "にほん の しんりん の 90% が じんこうりん です。",
     "reading": "Nihon no shinrin no kyuujuupaa sento ga jinkourin desu.",
     "translation": "90% hutan di Jepang adalah hutan buatan.",
@@ -123,7 +123,7 @@
   {
     "id": 12,
     "level": "shokyu",
-    "year": null,
+    "year": 2024,
     "question": "スギ は にほん の おもな じゅしゅ の ひとつ です。",
     "reading": "Sugi wa Nihon no omo na jushu no hitotsu desu.",
     "translation": "Sugi (Cedar Jepang) adalah salah satu jenis pohon utama di Jepang.",
@@ -134,7 +134,7 @@
   {
     "id": 13,
     "level": "shokyu",
-    "year": null,
+    "year": 2024,
     "question": "スギ は こうようじゅ です。",
     "reading": "Sugi wa kouyouju desu.",
     "translation": "Sugi adalah pohon berdaun lebar/kayu keras.",
@@ -145,7 +145,7 @@
   {
     "id": 14,
     "level": "shokyu",
-    "year": null,
+    "year": 2024,
     "question": "ケヤキ は こうようじゅ です。",
     "reading": "Keyaki wa kouyouju desu.",
     "translation": "Keyaki (Zelkova Jepang) adalah pohon berdaun lebar/kayu keras.",
@@ -156,7 +156,7 @@
   {
     "id": 15,
     "level": "shokyu",
-    "year": null,
+    "year": 2024,
     "question": "にほん では しんようじゅ が こうようじゅ より おおく せいざい されます。",
     "reading": "Nihon de wa shin'youju ga kouyouju yori ooku seizai saremasu.",
     "translation": "Di Jepang, kayu lunak digergaji lebih banyak daripada kayu keras.",
@@ -167,7 +167,7 @@
   {
     "id": 16,
     "level": "shokyu",
-    "year": null,
+    "year": 2024,
     "question": "こぐち めん とは もくざい の おうだん めん です。",
     "reading": "Koguchi men to wa mokuzai no oudan men desu.",
     "translation": "Permukaan ujung adalah penampang melintang kayu.",
@@ -178,7 +178,7 @@
   {
     "id": 17,
     "level": "shokyu",
-    "year": null,
+    "year": 2024,
     "question": "まるた の こぐち で ふとい ほうが すえくち です。",
     "reading": "Maruta no koguchi de futoi hou ga suekuchi desu.",
     "translation": "Pada ujung log, sisi yang lebih tebal disebut ujung atas.",
@@ -189,7 +189,7 @@
   {
     "id": 18,
     "level": "shokyu",
-    "year": null,
+    "year": 2024,
     "question": "もとくち とは まるた の ねがわ の ほう の きりくち を いいます。",
     "reading": "Motokuchi to wa maruta no negawa no hou no kirikuchi wo iimasu.",
     "translation": "Pangkal log mengacu pada potongan log yang berada di sisi akar.",
@@ -200,7 +200,7 @@
   {
     "id": 19,
     "level": "shokyu",
-    "year": null,
+    "year": 2024,
     "question": "き の かわ を ふくむ せいざいひん を しんもちざい と いい ます。",
     "reading": "Ki no kawa wo fukumu seizaihin wo shinmochizai to iimasu.",
     "translation": "Produk gergajian yang mengandung kulit pohon disebut Kayu Inti.",
@@ -211,7 +211,7 @@
   {
     "id": 20,
     "level": "shokyu",
-    "year": null,
+    "year": 2024,
     "question": "まるた を たまぎり して できた めん が まさめ です。",
     "reading": "Maruta wo tamagiri shite dekita men ga masame desu.",
     "translation": "Permukaan yang dihasilkan ketika log dipotong melintang adalah serat lurus.",
@@ -222,7 +222,7 @@
   {
     "id": 21,
     "level": "shokyu",
-    "year": null,
+    "year": 2024,
     "question": "もくざい に ふくまれる みず の わりあい を がんすいりつ と いい ます。",
     "reading": "Mokuzai ni fukumareru mizu no wariai wo gansuiritsu to iimasu.",
     "translation": "Perbandingan air yang terkandung dalam kayu disebut kadar air.",
@@ -233,7 +233,7 @@
   {
     "id": 22,
     "level": "shokyu",
-    "year": null,
+    "year": 2024,
     "question": "まるた の そとがわ の いろ の うすい ぶぶん が へんざい です。",
     "reading": "Maruta no sotogawa no iro no usui bubun ga henzai desu.",
     "translation": "Bagian log di sisi luar yang warnanya lebih terang adalah kayu gubal.",
@@ -244,7 +244,7 @@
   {
     "id": 23,
     "level": "shokyu",
-    "year": null,
+    "year": 2024,
     "question": "まるのこ は えんけい を しています。",
     "reading": "Marunoko wa enkei wo shite imasu.",
     "translation": "Gergaji bundar berbentuk lingkaran.",
@@ -255,7 +255,7 @@
   {
     "id": 24,
     "level": "shokyu",
-    "year": null,
+    "year": 2024,
     "question": "のこば に われ が あっても つかえます。",
     "reading": "Nokoba ni ware ga atte mo tsukaemasu.",
     "translation": "Meskipun ada retakan pada bilah gergaji masih dapat digunakan.",
@@ -266,7 +266,7 @@
   {
     "id": 25,
     "level": "shokyu",
-    "year": null,
+    "year": 2024,
     "question": "まるのこ は よこびき だけ に つかわれます。",
     "reading": "Marunoko wa yokobiki dake ni tsukawaremasu.",
     "translation": "Gergaji bundar hanya digunakan untuk pemotongan silang serat.",
@@ -277,7 +277,7 @@
   {
     "id": 26,
     "level": "shokyu",
-    "year": null,
+    "year": 2024,
     "question": "ツインリッパ には まるのこ が 2 まい ついて います。",
     "reading": "Tsuin rippaa ni wa marunoko ga ni mai tsuite imasu.",
     "translation": "Twin Ripper memiliki 2 bilah gergaji bundar.",
@@ -288,7 +288,7 @@
   {
     "id": 27,
     "level": "shokyu",
-    "year": null,
+    "year": 2024,
     "question": "おびの こ は おもに たてびき に つかわれます。",
     "reading": "Obi no ko wa omo ni tatebiki ni tsukawaremasu.",
     "translation": "Gergaji pita terutama digunakan untuk pemotongan sejajar serat.",
@@ -299,7 +299,7 @@
   {
     "id": 28,
     "level": "shokyu",
-    "year": null,
+    "year": 2024,
     "question": "おびのこ は あんぜん かばー を して しよう します。",
     "reading": "Obinoko wa anzen kabaa wo shite shiyou shimasu.",
     "translation": "Gergaji pita digunakan dengan penutup keamanan.",
@@ -310,7 +310,7 @@
   {
     "id": 29,
     "level": "shokyu",
-    "year": null,
+    "year": 2024,
     "question": "ツインバンドソー は どうじ に 2 かしょ を よこびき します。",
     "reading": "Tsuin bando soo wa douji ni ni kasho wo yokobiki shimasu.",
     "translation": "Twin bandsaw (gergaji pita kembar) memotong silang serat di 2 tempat secara bersamaan.",
@@ -321,7 +321,7 @@
   {
     "id": 30,
     "level": "shokyu",
-    "year": null,
+    "year": 2024,
     "question": "せいざい よう おびのこ の はば は 50 mm いか です。",
     "reading": "Seizai you obinoko no haba wa gojuu mirimeetoru ika desu.",
     "translation": "Lebar bilah gergaji pita untuk penggergajian adalah 50 mm atau kurang.",
@@ -332,7 +332,7 @@
   {
     "id": 31,
     "level": "shokyu",
-    "year": null,
+    "year": 2024,
     "question": "かんなば の せっしょく よぼう そうち は はずして つかい ます。",
     "reading": "Kannaba no sesshoku yobou souchi wa hazushite tsukaimasu.",
     "translation": "Perangkat pencegah kontak pada bilah ketam digunakan setelah dilepas.",
@@ -343,7 +343,7 @@
   {
     "id": 32,
     "level": "shokyu",
-    "year": null,
+    "year": 2024,
     "question": "プレーナ は せいざいひん の しあげかこう に つかわれます。",
     "reading": "Pureenaa wa seizaihin no shiage kakou ni tsukawaremasu.",
     "translation": "Planer digunakan untuk pengerjaan akhir/finishing produk gergajian.",
@@ -354,7 +354,7 @@
   {
     "id": 33,
     "level": "shokyu",
-    "year": null,
+    "year": 2024,
     "question": "けっそくき とは まるた の じゅひ を とりのぞく きかい です。",
     "reading": "Kessokuki to wa maruta no juhi wo torinozoku kikai desu.",
     "translation": "Kessokuki adalah mesin untuk menghilangkan kulit kayu dari log.",
@@ -365,7 +365,7 @@
   {
     "id": 34,
     "level": "shokyu",
-    "year": null,
+    "year": 2024,
     "question": "はざい を チップ に かこう する きかい は まるのこ です。",
     "reading": "Hazai wo chippu ni kakou suru kikai wa marunoko desu.",
     "translation": "Mesin yang memproses limbah kayu menjadi chip adalah gergaji bundar.",
@@ -376,7 +376,7 @@
   {
     "id": 35,
     "level": "shokyu",
-    "year": null,
+    "year": 2024,
     "question": "のこくず は しゅうじんき で あつめられ ます。",
     "reading": "Nokoguzu wa shuujinki de atsumeraremasu.",
     "translation": "Serbuk gergaji dikumpulkan dengan pengumpul debu.",
@@ -387,7 +387,7 @@
   {
     "id": 36,
     "level": "shokyu",
-    "year": null,
+    "year": 2024,
     "question": "のこ の じょうたい は 1 ねん に いちど かくにん します。",
     "reading": "Noko no joutai wa ichi nen ni ichido kakunin shimasu.",
     "translation": "Kondisi gergaji diperiksa sekali dalam 1 tahun.",
@@ -398,7 +398,7 @@
   {
     "id": 37,
     "level": "shokyu",
-    "year": null,
+    "year": 2024,
     "question": "のこば の てんけん は きかい を ていし しておこないます。",
     "reading": "Nokoba no tenken wa kikai wo teishi shite okonaimasu.",
     "translation": "Pemeriksaan bilah gergaji dilakukan setelah menghentikan mesin.",
@@ -409,7 +409,7 @@
   {
     "id": 38,
     "level": "shokyu",
-    "year": null,
+    "year": 2024,
     "question": "ごみ が あった が そのまま きかい を うごかしました。",
     "reading": "Gomi ga atta ga sono mama kikai wo ugokashimashita.",
     "translation": "Ada sampah (kotoran/serpihan), tetapi mesin tetap dioperasikan sebagaimana adanya.",
@@ -420,7 +420,7 @@
   {
     "id": 39,
     "level": "shokyu",
-    "year": null,
+    "year": 2024,
     "question": "しぎょう まえ に その ひ の さぎょう ないよう を じょうし と かくにん します。",
     "reading": "Shigyou mae ni sono hi no sagyou naiyou wo joushi to kakunin shimasu.",
     "translation": "Sebelum memulai pekerjaan, mengonfirmasi isi pekerjaan hari itu dengan atasan.",
@@ -431,7 +431,7 @@
   {
     "id": 40,
     "level": "shokyu",
-    "year": null,
+    "year": 2024,
     "question": "まいにち の せいざい さぎょう を はじめる まえ に ちゅうゆ かしょ に あぶら を さします。",
     "reading": "Mainichi no seizai sagyou wo hajimeru mae ni chuuyu kasho ni abura wo sashimasu.",
     "translation": "Sebelum memulai pekerjaan penggergajian setiap hari, memberikan minyak pada tempat-tempat pelumasan.",
@@ -442,7 +442,7 @@
   {
     "id": 41,
     "level": "shokyu",
-    "year": null,
+    "year": 2024,
     "question": "まるた は とろっく で はこばれます。",
     "reading": "Maruta wa torokku de hakobaremasu.",
     "translation": "Log diangkut dengan truk.",
@@ -453,7 +453,7 @@
   {
     "id": 42,
     "level": "shokyu",
-    "year": null,
+    "year": 2024,
     "question": "まるた の ちょぼくじょう には すいめん と りくじょう があります。",
     "reading": "Maruta no chobokujou ni wa suimen to rikujou ga arimasu.",
     "translation": "Tempat penyimpanan log memiliki permukaan air dan daratan.",
@@ -464,7 +464,7 @@
   {
     "id": 43,
     "level": "shokyu",
-    "year": null,
+    "year": 2024,
     "question": "まるた を つみあげた もの を はいずみ と いい ます。",
     "reading": "Maruta wo tsumiageta mono wo haizumi to iimasu.",
     "translation": "Tumpukan log disebut haizumi.",
@@ -475,7 +475,7 @@
   {
     "id": 44,
     "level": "shokyu",
-    "year": null,
+    "year": 2024,
     "question": "まるた から せいざいひん を ひくこと を はくひ と いい ます。",
     "reading": "Maruta kara seizaihin wo hiku koto wo hakuhi to iimasu.",
     "translation": "Tindakan menggergaji produk gergajian dari log disebut hakuhi.",
@@ -486,7 +486,7 @@
   {
     "id": 45,
     "level": "shokyu",
-    "year": null,
+    "year": 2024,
     "question": "みみつきいた から みみ を おとすこと を みみすり と いい ます。",
     "reading": "Mimitsukiita kara mimi wo otosu koto wo mimisuri to iimasu.",
     "translation": "Tindakan menghilangkan pinggiran dari papan berkulit disebut mimisuri.",
@@ -497,7 +497,7 @@
   {
     "id": 46,
     "level": "shokyu",
-    "year": null,
+    "year": 2024,
     "question": "きかい を はなれる とき は スイッチ を いれて おきます。",
     "reading": "Kikai wo hanareru toki wa suicchi wo irete okimasu.",
     "translation": "Saat meninggalkan mesin, sakelar dibiarkan dalam keadaan menyala.",
@@ -508,7 +508,7 @@
   {
     "id": 47,
     "level": "shokyu",
-    "year": null,
+    "year": 2024,
     "question": "きかい に もくざい が はさまらない ように します。",
     "reading": "Kikai ni mokuzai ga hasamaranai you ni shimasu.",
     "translation": "Memastikan agar kayu tidak tersangkut di mesin.",
@@ -519,7 +519,7 @@
   {
     "id": 48,
     "level": "shokyu",
-    "year": null,
+    "year": 2024,
     "question": "のこ を ていしする とき は は を て で とめます。",
     "reading": "Noko wo teishi suru toki wa ha wo te de tomemasu.",
     "translation": "Saat menghentikan gergaji, menghentikan bilah dengan tangan.",
@@ -530,7 +530,7 @@
   {
     "id": 49,
     "level": "shokyu",
-    "year": null,
+    "year": 2024,
     "question": "きかい で きった ところ を てんけん する ばあい きかい は とめません。",
     "reading": "Kikai de kitta tokoro wo tenken suru baai kikai wa tomemasen.",
     "translation": "Ketika memeriksa area yang baru dipotong oleh mesin, mesin tidak dimatikan.",
@@ -541,7 +541,7 @@
   {
     "id": 50,
     "level": "shokyu",
-    "year": null,
+    "year": 2024,
     "question": "おびのこ を きんちょう させ じょうぶ のこしゃ を て で まわして のこ が ただしく うごく か かくにん します。",
     "reading": "Obinoko wo kinchou sase joubu nokosha wo te de mawashite noko ga tadashiku ugoku ka kakunin shimasu.",
     "translation": "Mengencangkan gergaji pita dan memutar roda gergaji atas dengan tangan untuk memeriksa apakah gergaji bergerak dengan benar.",
@@ -552,7 +552,7 @@
   {
     "id": 51,
     "level": "shokyu",
-    "year": null,
+    "year": 2024,
     "question": "した の かすがい が うえ の かすがい より まえ に でない ように ちゅうい します。",
     "reading": "Shita no kasugai ga ue no kasugai yori mae ni denai you ni chuui shimasu.",
     "translation": "Berhati-hati agar paku pengait bawah tidak mendahului paku pengait atas.",
@@ -563,7 +563,7 @@
   {
     "id": 52,
     "level": "shokyu",
-    "year": null,
+    "year": 2024,
     "question": "せいざいちゅう は おびのこ の かいてんおん や き を きる おと に ちゅうい します。",
     "reading": "Seizaichuu wa obinoko no kaiten'on ya ki wo kiru oto ni chuui shimasu.",
     "translation": "Selama penggergajian, memperhatikan suara putaran gergaji pita dan suara kayu yang dipotong.",
@@ -574,7 +574,7 @@
   {
     "id": 53,
     "level": "shokyu",
-    "year": null,
+    "year": 2024,
     "question": "せいざいちゅう は おびのこ の のこしゃ の おおい を あけて おきます。",
     "reading": "Seizaichuu wa obinoko no nokosha no ooi wo akete okimasu.",
     "translation": "Selama penggergajian, membiarkan penutup roda gergaji pita dalam keadaan terbuka.",
@@ -585,7 +585,7 @@
   {
     "id": 54,
     "level": "shokyu",
-    "year": null,
+    "year": 2024,
     "question": "てーぶるおびのこばん では はんせいひん を じょうぎ に おしつけて ゆっくり と て で おくり ます。",
     "reading": "Teeburu obinokoban de wa hanseihin wo jougi ni oshitsukete yukkuri to te de okurimasu.",
     "translation": "Pada gergaji pita meja, tekan material setengah jadi ke penggaris (guide), lalu dorong perlahan dengan tangan.",
@@ -596,7 +596,7 @@
   {
     "id": 55,
     "level": "shokyu",
-    "year": null,
+    "year": 2024,
     "question": "おびのこばん を ていし した あと おびのこ の きんちょう そうち を ゆるめます。",
     "reading": "Obinokoban wo teishi shita ato obinoko no kinchou souchi wo yurumemasu.",
     "translation": "Setelah gergaji pita dihentikan, longgarkan perangkat penegang mata gergaji pita.",
@@ -607,7 +607,7 @@
   {
     "id": 56,
     "level": "shokyu",
-    "year": null,
+    "year": 2024,
     "question": "みみつきいた の みみ は ばーかー で きりおとされ ます。",
     "reading": "Mimitsukiita no mimi wa baakaa de kiriotosaremasu.",
     "translation": "Tepi dari papan yang bertelinga dipotong menggunakan barker.",
@@ -618,7 +618,7 @@
   {
     "id": 57,
     "level": "shokyu",
-    "year": null,
+    "year": 2024,
     "question": "まるた の きず や くされ を かくにん し て それ を さけた きどり を します。",
     "reading": "Maruta no kizu ya kusare wo kakunin shite sore wo saketa kidori wo shimasu.",
     "translation": "Setelah memastikan adanya cacat atau busuk pada kayu bundar, pemotongan dilakukan dengan menghindarinya.",
@@ -629,7 +629,7 @@
   {
     "id": 58,
     "level": "shokyu",
-    "year": null,
+    "year": 2024,
     "question": "たいこびき は はば が いってい の いた を せいざい する ばあい に も つかわれ ます。",
     "reading": "Taikobiki wa haba ga ittei no ita wo seizai suru baai ni mo tsukawaremasu.",
     "translation": "Taikobiki juga digunakan dalam kasus penggergajian papan yang lebarnya seragam.",
@@ -640,7 +640,7 @@
   {
     "id": 59,
     "level": "shokyu",
-    "year": null,
+    "year": 2024,
     "question": "0.4m3 の まるた から 0.2m3 の せいざいひん が とれた とき の ぶどまり は 50％ です。",
     "reading": "Zero ten yon rippou meetoru no maruta kara zero ten ni rippou meetoru no seizaihin ga toreta toki no budomari wa gojuupaa sento desu.",
     "translation": "Ketika 0,2 m3 hasil gergajian didapatkan dari 0,4 m3 kayu bundar, rendemennya adalah 50%.",
@@ -651,7 +651,7 @@
   {
     "id": 60,
     "level": "shokyu",
-    "year": null,
+    "year": 2024,
     "question": "かんそう は せいざいひん を みがく ため に おこない ます。",
     "reading": "Kansou wa seizaihin wo migaku tame ni okonaimasu.",
     "translation": "Pengeringan dilakukan untuk memoles hasil gergajian.",
@@ -662,7 +662,7 @@
   {
     "id": 61,
     "level": "shokyu",
-    "year": null,
+    "year": 2024,
     "question": "じんこうかんそう は たいようねつ を つかって おこない ます。",
     "reading": "Jinkou kansou wa taiyou netsu wo tsukatte okonaimasu.",
     "translation": "Pengeringan buatan dilakukan menggunakan panas matahari.",
@@ -673,7 +673,7 @@
   {
     "id": 62,
     "level": "shokyu",
-    "year": null,
+    "year": 2024,
     "question": "てんねんかんそう では たいようねつ や かぜ など しぜん の エネルギー を りよう し ます。",
     "reading": "Tennen kansou de wa taiyou netsu ya kaze nado shizen no enerugii wo riyou shimasu.",
     "translation": "Pada pengeringan alami, energi alam seperti panas matahari atau angin digunakan.",
@@ -684,7 +684,7 @@
   {
     "id": 63,
     "level": "shokyu",
-    "year": null,
+    "year": 2024,
     "question": "にほん の うりん きかく (JAS) の せいざい に は がんすいりつ きじゅん は ありま せん。",
     "reading": "Nihon no nourin kikaku (JAS) no seizai ni wa gansuiritsu kijun wa arimasen.",
     "translation": "Tidak ada standar kadar air untuk hasil gergajian dalam Standar Pertanian dan Kehutanan Jepang (JAS).",
@@ -695,7 +695,7 @@
   {
     "id": 64,
     "level": "shokyu",
-    "year": null,
+    "year": 2024,
     "question": "すんぽう が きかく と ちがった が しゅっか し ます。",
     "reading": "Sunpou ga kikaku to chigatta ga shukka shimasu.",
     "translation": "Meskipun dimensi berbeda dari standar, produk tetap dikirim.",
@@ -706,7 +706,7 @@
   {
     "id": 65,
     "level": "shokyu",
-    "year": null,
+    "year": 2024,
     "question": "ひんしつ けんさ は その きかく に そっ て おこない ます。",
     "reading": "Hinshitsu kensa wa sono kikaku ni sotte okonaimasu.",
     "translation": "Pemeriksaan kualitas dilakukan sesuai dengan standar tersebut.",
@@ -717,7 +717,7 @@
   {
     "id": 66,
     "level": "shokyu",
-    "year": null,
+    "year": 2024,
     "question": "のぎす では せいひん の はば と あつ さ を はかり ます。",
     "reading": "Nogisu de wa seihin no haba to atsusa wo hakarimasu.",
     "translation": "Dengan nogisu (kaliper vernier), lebar dan ketebalan produk diukur.",
@@ -728,7 +728,7 @@
   {
     "id": 67,
     "level": "shokyu",
-    "year": null,
+    "year": 2024,
     "question": "こんべっくす では せいひん の ながさ を はかり ます。",
     "reading": "Konbekkusu de wa seihin no nagasa wo hakarimasu.",
     "translation": "Dengan konbekkusu (pita ukur), panjang produk diukur.",
@@ -739,7 +739,7 @@
   {
     "id": 68,
     "level": "shokyu",
-    "year": null,
+    "year": 2024,
     "question": "バーニヤ の のぎす の めもり は しょうめん から あたい を よみ ます。",
     "reading": "Baaniya no nogisu no memori wa shoumen kara atai wo yomimasu.",
     "translation": "Nilai skala vernier pada nogisu dibaca dari bagian depan.",
@@ -750,7 +750,7 @@
   {
     "id": 69,
     "level": "shokyu",
-    "year": null,
+    "year": 2024,
     "question": "せいひん を しわけ する だんかい で は ふりょうひん の かく にん は しま せん。",
     "reading": "Seihin wo shiwake suru dankai de wa furyouhin no kakunin wa shimasen.",
     "translation": "Pada tahap penyortiran produk, pemeriksaan produk cacat tidak dilakukan.",
@@ -761,7 +761,7 @@
   {
     "id": 70,
     "level": "shokyu",
-    "year": null,
+    "year": 2024,
     "question": "せいざいひん の われ は けってん の ひとつ です。",
     "reading": "Seizaihin no ware wa ketten no hitotsu desu.",
     "translation": "Retak pada hasil gergajian adalah salah satu cacat.",
@@ -772,7 +772,7 @@
   {
     "id": 71,
     "level": "shokyu",
-    "year": null,
+    "year": 2024,
     "question": "せいざいひん は すんぽう ごと に さんずみ し ます。",
     "reading": "Seizaihin wa sunpou goto ni sanzumi shimasu.",
     "translation": "Hasil gergajian ditumpuk berdasarkan dimensi masing-masing.",
@@ -783,7 +783,7 @@
   {
     "id": 72,
     "level": "shokyu",
-    "year": null,
+    "year": 2024,
     "question": "せいざいひん は おなじ とうきゅう や すんぽう ごと に けっそく し ます。",
     "reading": "Seizaihin wa onaji toukyuu ya sunpou goto ni kessoku shimasu.",
     "translation": "Hasil gergajian diikat berdasarkan grade atau dimensi yang sama.",
@@ -794,7 +794,7 @@
   {
     "id": 73,
     "level": "shokyu",
-    "year": null,
+    "year": 2024,
     "question": "いた など を けっそく する まえ に おがくず を はらい おと し ます。",
     "reading": "Ita nado wo kessoku suru mae ni ogakuzu wo harai otoshimasu.",
     "translation": "Sebelum mengikat papan, serbuk gergaji dibersihkan.",
@@ -805,7 +805,7 @@
   {
     "id": 74,
     "level": "shokyu",
-    "year": null,
+    "year": 2024,
     "question": "はざい は きまっ た ばしょ に かた づけ ます。",
     "reading": "Hazai wa kimatta basho ni katazukemasu.",
     "translation": "Sisa-sisa potongan kayu diletakkan di tempat yang sudah ditentukan.",
@@ -816,7 +816,7 @@
   {
     "id": 75,
     "level": "shokyu",
-    "year": null,
+    "year": 2024,
     "question": "たまぎり では のこくず や はざい は で ま せん。",
     "reading": "Tamagiri de wa nokoguzu ya hazai wa demasen.",
     "translation": "Pada pemotongan melintang, serbuk gergaji atau sisa potongan kayu tidak dihasilkan.",
@@ -827,7 +827,7 @@
   {
     "id": 76,
     "level": "shokyu",
-    "year": null,
+    "year": 2024,
     "question": "せいざいぎょう で は ろうどうさいがい が おおい です。",
     "reading": "Seizaigyou de wa roudou saigai ga ooi desu.",
     "translation": "Dalam industri penggergajian kayu, sering terjadi kecelakaan kerja.",
@@ -838,7 +838,7 @@
   {
     "id": 77,
     "level": "shokyu",
-    "year": null,
+    "year": 2024,
     "question": "ヘルメット を つけ る とき あごひも を しめ ます。",
     "reading": "Herumetto wo tsukeru toki agohimo wo shimemasu.",
     "translation": "Saat mengenakan helm, tali dagu diikat.",
@@ -849,7 +849,7 @@
   {
     "id": 78,
     "level": "shokyu",
-    "year": null,
+    "year": 2024,
     "question": "あつい とき は ヘルメット は かぶら ない で さぎょう を し ます。",
     "reading": "Atsui toki wa herumetto wa kaburanai de sagyou wo shimasu.",
     "translation": "Saat cuaca panas, pekerjaan dilakukan tanpa mengenakan helm.",
@@ -860,7 +860,7 @@
   {
     "id": 79,
     "level": "shokyu",
-    "year": null,
+    "year": 2024,
     "question": "こうじょう ない で の さぎょう で は ひつよう に おう じ て ヘルメット を つけ ます。",
     "reading": "Koujou nai de no sagyou de wa hitsuyou ni oujite herumetto wo tsukemasu.",
     "translation": "Pada pekerjaan di dalam pabrik, helm dikenakan sesuai kebutuhan.",
@@ -871,7 +871,7 @@
   {
     "id": 80,
     "level": "shokyu",
-    "year": null,
+    "year": 2024,
     "question": "サンダル を はいて さぎょう を し ます。",
     "reading": "Sandaru wo haite sagyou wo shimasu.",
     "translation": "Pekerjaan dilakukan dengan mengenakan sandal.",
@@ -882,7 +882,7 @@
   {
     "id": 81,
     "level": "shokyu",
-    "year": null,
+    "year": 2024,
     "question": "せいざい さぎょう で は そでじ まり、すそじ まり の よ い さぎょうふく を き ます。",
     "reading": "Seizai sagyou de wa sodejimari, susojimari no yoi sagyoufuku wo kimasu.",
     "translation": "Dalam pekerjaan penggergajian kayu, dikenakan pakaian kerja yang memiliki ikatan lengan dan ikatan kaki/ujung yang baik.",
@@ -893,7 +893,7 @@
   {
     "id": 82,
     "level": "shokyu",
-    "year": null,
+    "year": 2024,
     "question": "あつい とき は さぎょうぎ を ぬい で T シャツ で さぎょう を し ます。",
     "reading": "Atsui toki wa sagyougi wo nuide Tii shatsu de sagyou wo shimasu.",
     "translation": "Saat cuaca panas, pekerjaan dilakukan dengan melepas pakaian kerja dan hanya mengenakan kaos.",
@@ -904,7 +904,7 @@
   {
     "id": 83,
     "level": "shokyu",
-    "year": null,
+    "year": 2024,
     "question": "タオル を くび に かけ て さぎょう を し ます。",
     "reading": "Taoru wo kubi ni kakete sagyou wo shimasu.",
     "translation": "Pekerjaan dilakukan dengan menggantungkan handuk di leher.",
@@ -915,7 +915,7 @@
   {
     "id": 84,
     "level": "shokyu",
-    "year": null,
+    "year": 2024,
     "question": "そうおん が おおきい さぎょう で は みみせん を し ます。",
     "reading": "Souon ga ookii sagyou de wa mimisen wo shimasu.",
     "translation": "Pada pekerjaan dengan kebisingan tinggi, digunakan sumbat telinga.",
@@ -926,7 +926,7 @@
   {
     "id": 85,
     "level": "shokyu",
-    "year": null,
+    "year": 2024,
     "question": "きかい を うごかす まえ に しゅうい の あんぜん を かくにん し ます。",
     "reading": "Kikai wo ugokasu mae ni shuui no anzen wo kakunin shimasu.",
     "translation": "Sebelum mengoperasikan mesin, pastikan keamanan di sekitarnya.",
@@ -937,7 +937,7 @@
   {
     "id": 86,
     "level": "shokyu",
-    "year": null,
+    "year": 2024,
     "question": "のこ いれ ちゅう に へん な おと が し た ら きかい を とめ て てんけん し ます。",
     "reading": "Noko ire chuu ni hen na oto ga shitara kikai wo tomete tenken shimasu.",
     "translation": "Jika terdengar suara aneh saat memotong, hentikan mesin dan periksa.",
@@ -948,7 +948,7 @@
   {
     "id": 87,
     "level": "shokyu",
-    "year": null,
+    "year": 2024,
     "question": "おびのこばん の そう さ い しゃ と おびのこ の あいだ は たち い り きん し です。",
     "reading": "Obinokoban no sousaisha to obinoko no aida wa tachiiri kinshi desu.",
     "translation": "Area antara operator band saw dan mata pisau dilarang dimasuki.",
@@ -959,7 +959,7 @@
   {
     "id": 88,
     "level": "shokyu",
-    "year": null,
+    "year": 2024,
     "question": "かいてん ちゅう の おびのこ に は て で あぶら を さし ます。",
     "reading": "Kaiten chuu no obinoko ni wa te de abura wo sashimasu.",
     "translation": "Saat mata pisau band saw sedang berputar, oleskan minyak dengan tangan.",
@@ -970,7 +970,7 @@
   {
     "id": 89,
     "level": "shokyu",
-    "year": null,
+    "year": 2024,
     "question": "さどう ちゅう の はん そう そうち を とびこ し て は いけません。",
     "reading": "Sadou chuu no hansou souchi wo tobikoshite wa ikemasen.",
     "translation": "Dilarang melompati perangkat transfer/transportasi yang sedang beroperasi.",
@@ -981,7 +981,7 @@
   {
     "id": 90,
     "level": "shokyu",
-    "year": null,
+    "year": 2024,
     "question": "きかい か どう よう の かぎ を ぬい た ら きめ られ た ばしょ で ほ かん し ます。",
     "reading": "Kikai kadou you no kagi wo nuitara kimerareta basho de hokan shimasu.",
     "translation": "Setelah kunci pengoperasian mesin dilepas, kunci disimpan di tempat yang sudah ditentukan.",
@@ -992,7 +992,7 @@
   {
     "id": 91,
     "level": "shokyu",
-    "year": null,
+    "year": 2024,
     "question": "きかい の てんけん ちゅう は スイッチ を いれ た まま に し て おき ます。",
     "reading": "Kikai no tenken chuu wa suicchi wo ireta mama ni shite okimasu.",
     "translation": "Saat mesin sedang diperiksa, sakelar dibiarkan tetap menyala.",
@@ -1003,7 +1003,7 @@
   {
     "id": 92,
     "level": "shokyu",
-    "year": null,
+    "year": 2024,
     "question": "くされ や われ の ある もくざい を かこう する とき は ちゅうい し ます。",
     "reading": "Kusare ya ware no aru mokuzai wo kakou suru toki wa chuui shimasu.",
     "translation": "Saat memproses kayu yang busuk atau retak, harus berhati-hati.",
@@ -1014,7 +1014,7 @@
   {
     "id": 93,
     "level": "shokyu",
-    "year": null,
+    "year": 2024,
     "question": "でんき こう ぐ を ぬれ た て で さわっ て は いけ ませ ん。",
     "reading": "Denki kougu wo nureta te de sawatte wa ikemasen.",
     "translation": "Dilarang menyentuh alat listrik dengan tangan basah.",
@@ -1025,7 +1025,7 @@
   {
     "id": 94,
     "level": "shokyu",
-    "year": null,
+    "year": 2024,
     "question": "きゅうけい じ かん に なって も やすみ を とら ず に はたらき つづけ ます。",
     "reading": "Kyuukei jikan ni natte mo yasumi wo torazu ni hataraki tsuzukemasu.",
     "translation": "Meskipun sudah waktunya istirahat, pekerjaan terus dilanjutkan tanpa mengambil istirahat.",
@@ -1036,7 +1036,7 @@
   {
     "id": 95,
     "level": "shokyu",
-    "year": null,
+    "year": 2024,
     "question": "ヒヤリハット が はっせい し た ばあ い に は ひつよう な じょうほう を き ろく し ます。",
     "reading": "Hiyarihatto ga hassei shita baai ni wa hitsuyou na jouhou wo kiroku shimasu.",
     "translation": "Ketika insiden nyaris celaka terjadi, informasi yang diperlukan dicatat.",
@@ -1047,7 +1047,7 @@
   {
     "id": 96,
     "level": "shokyu",
-    "year": null,
+    "year": 2024,
     "question": "さぎょう ちゅう に けい たい でんわ に めーる が き た の で そ の ば で へん じ を かえし ます。",
     "reading": "Sagyou chuu ni keitai denwa ni meeru ga kita no de sono ba de henji wo kaeshimasu.",
     "translation": "Karena email datang ke ponsel saat bekerja, balasan dilakukan di tempat.",
@@ -1058,7 +1058,7 @@
   {
     "id": 97,
     "level": "shokyu",
-    "year": null,
+    "year": 2024,
     "question": "そう じ は いち ねん に いち ど おこなえ ば よい で す。",
     "reading": "Souji wa ichi nen ni ichido okonaeba yoi desu.",
     "translation": "Pembersihan cukup dilakukan setahun sekali.",
@@ -1069,7 +1069,7 @@
   {
     "id": 98,
     "level": "shokyu",
-    "year": null,
+    "year": 2024,
     "question": "そう じ は あん ぜん な さぎょう に か か せ ない だい じ な し ごと で す。",
     "reading": "Souji wa anzen na sagyou ni kakasenai daiji na shigoto desu.",
     "translation": "Pembersihan adalah pekerjaan penting yang tak terpisahkan dari pekerjaan yang aman.",
