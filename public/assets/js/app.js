@@ -389,6 +389,18 @@ function renderLevelOptions() {
     }
 }
 
+function questionSetKey(q) {
+    if (!q.year) return null;
+    return q.variant ? `${q.year}-${q.variant}` : String(q.year);
+}
+
+function compareSetKeys(a, b) {
+    const [yearA, variantA = ""] = a.split("-");
+    const [yearB, variantB = ""] = b.split("-");
+    if (Number(yearA) !== Number(yearB)) return Number(yearB) - Number(yearA);
+    return variantA.localeCompare(variantB, undefined, { numeric: true });
+}
+
 function renderYearOptions() {
     const container = document.getElementById("year-options-container");
     container.innerHTML = "";
@@ -398,10 +410,11 @@ function renderYearOptions() {
     );
     const yearsSet = new Set();
     levelQuestions.forEach((q) => {
-        if (q.year) yearsSet.add(Number(q.year));
+        const key = questionSetKey(q);
+        if (key) yearsSet.add(key);
     });
 
-    const sortedYears = Array.from(yearsSet).sort((a, b) => b - a);
+    const sortedYears = Array.from(yearsSet).sort(compareSetKeys);
 
     const allOption = document.createElement("button");
     allOption.type = "button";
@@ -413,14 +426,14 @@ function renderYearOptions() {
     container.appendChild(allOption);
 
     sortedYears.forEach((yr) => {
-        const count = levelQuestions.filter((q) => Number(q.year) === yr).length;
+        const count = levelQuestions.filter((q) => questionSetKey(q) === yr).length;
         const option = document.createElement("button");
         option.type = "button";
-        option.className = "year-option" + (selectedYear === String(yr) ? " selected" : "");
+        option.className = "year-option" + (selectedYear === yr ? " selected" : "");
         option.setAttribute("role", "radio");
-        option.setAttribute("aria-checked", String(selectedYear === String(yr)));
+        option.setAttribute("aria-checked", String(selectedYear === yr));
         option.innerHTML = `<span class="year-option-mark">📅</span><span><strong>Tahun ${yr}</strong><small>${count} soal tersedia</small></span>`;
-        option.onclick = () => selectYear(String(yr));
+        option.onclick = () => selectYear(yr);
         container.appendChild(option);
     });
 }
@@ -457,7 +470,7 @@ function getFilteredQuestions() {
     return rawCategoryQuestions.filter((q) => {
         const matchLevel = (q.level || "shokyu") === selectedLevel;
         const matchYear =
-            selectedYear === "all" || String(q.year) === String(selectedYear);
+            selectedYear === "all" || questionSetKey(q) === selectedYear;
         return matchLevel && matchYear;
     });
 }
@@ -540,7 +553,7 @@ function render() {
     const q = allQuestions.find((x) => x.id === history[position]);
     if (!q) return;
 
-    document.getElementById("meta").textContent = `Soal #${q.id} ${q.year ? `(${q.year})` : ""}`;
+    document.getElementById("meta").textContent = `Soal #${q.id} ${questionSetKey(q) ? `(${questionSetKey(q)})` : ""}`;
     document.getElementById("question").textContent = q.question;
     document.getElementById("reading").textContent = q.reading || "";
     const meaning = document.getElementById("meaning");
