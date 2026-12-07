@@ -15,8 +15,6 @@ export async function loadCategories() {
 
     return categories.map((category) => ({
         ...category,
-        fileUrl: getQuestionBankUrl(category.filename),
-        storageKey: `quiz_questions_${category.id}`,
         downloadName: category.filename,
     }));
 }

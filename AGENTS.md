@@ -11,7 +11,7 @@
 1. Baca `MEMORY.md` terlebih dahulu untuk mengetahui state terakhir, kategori yang sudah ada, total soal, file sumber yang belum diproses, dan instruksi user terbaru seperti apakah deploy perlu ditunda.
 2. Ambil file sumber dari `soal-asli/`. Ekstrak isi soal dari format yang tersedia (`docx`, `doc`, `pdf`, gambar, atau spreadsheet) dengan cara paling aman untuk format tersebut. Untuk `docx`, isi biasanya bisa dibaca dari XML internal; untuk PDF, gunakan tool/library ekstraksi yang tersedia.
 
-1. Buat atau perbarui file `public/data/question-bank/questions-<category-id>.json`. Struktur tiap soal:
+1. Buat atau perbarui file `data/question-bank/questions-<category-id>.json` (di luar `public/`; soal disajikan lewat API Worker berlogin). Struktur tiap soal:
    - `id`: nomor urut integer mulai dari 1 dalam kategori tersebut
    - `level`: biasanya `shokyu` kecuali sumber menyatakan level lain
    - `year`: tahun soal

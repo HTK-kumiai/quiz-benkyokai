@@ -4,7 +4,7 @@ set -euo pipefail
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 PROJECT_ROOT="$(cd "$SCRIPT_DIR/.." && pwd)"
-QUESTION_BANK_DIR="$PROJECT_ROOT/public/data/question-bank"
+QUESTION_BANK_DIR="$PROJECT_ROOT/data/question-bank"
 
 usage() {
   cat <<'EOF'

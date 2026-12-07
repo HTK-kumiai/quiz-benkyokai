@@ -10,7 +10,7 @@ Usage:
   ./question-builder.sh [file.json]
 
 Contoh:
-  ./question-builder.sh ../public/data/question-bank/questions-sozai-kako.json
+  ./question-builder.sh ../data/question-bank/questions-sozai-kako.json
 
 Fitur:
   1. Tambah soal baru
@@ -27,7 +27,7 @@ if [[ "${1:-}" == "-h" || "${1:-}" == "--help" ]]; then
   exit 0
 fi
 
-TARGET_FILE="${1:-$SCRIPT_DIR/../public/data/question-bank/questions-sozai-kako.json}"
+TARGET_FILE="${1:-$SCRIPT_DIR/../data/question-bank/questions-sozai-kako.json}"
 
 if [[ "$TARGET_FILE" != /* ]]; then
   TARGET_FILE="$SCRIPT_DIR/$TARGET_FILE"

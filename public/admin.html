@@ -71,7 +71,7 @@
                     <p style="color: #64748b; line-height: 1.6; margin-top: 0;">Pilih bagian yang ingin Anda kelola.</p>
                 </div>
                 <div class="admin-menu-grid">
-                    <button class="admin-menu-card" onclick="switchAdminTab('soal')"><span>📋</span><strong>Kelola Soal</strong><small>Tambah, edit, hapus, dan sinkronkan bank soal.</small></button>
+                    <button class="admin-menu-card" onclick="switchAdminTab('soal')"><span>📋</span><strong>Kelola Soal</strong><small>Lihat dan unduh bank soal (read-only).</small></button>
                     <button class="admin-menu-card" onclick="switchAdminTab('setup')"><span>🧭</span><strong>Setup</strong><small>Periksa konfigurasi Supabase dan sinkronisasi.</small></button>
                     <button class="admin-menu-card" onclick="switchAdminTab('scores')"><span>📊</span><strong>Riwayat Skor</strong><small>Lihat dan hapus skor user.</small></button>
                     <button class="admin-menu-card" onclick="switchAdminTab('users')"><span>👥</span><strong>Grup & User</strong><small>Atur grup pendaftaran dan anggota.</small></button>
@@ -109,18 +109,8 @@
                 </div>
 
                 <div class="action-buttons-group">
-                    <button class="btn btn-primary" onclick="openAddModal()">
-                        ➕ Tambah Soal Baru
-                    </button>
                     <button class="btn btn-success" onclick="exportQuestionsJSON()" title="Unduh file JSON untuk bidang ini">
                         💾 Unduh JSON
-                    </button>
-                    <label class="btn btn-secondary" title="Unggah file JSON untuk bidang ini">
-                        📂 Impor JSON
-                        <input type="file" id="import-file-input" accept=".json" style="display: none;" />
-                    </label>
-                    <button class="btn btn-danger" onclick="resetToDefault()" title="Kembalikan bidang ini ke soal bawaan">
-                        🔄 Reset Default
                     </button>
                 </div>
             </section>
@@ -184,19 +174,8 @@
                     <div style="margin-top: 16px; background: #eff6ff; border: 1px solid #bfdbfe; border-radius: 12px; padding: 16px;">
                         <strong>Bank soal terpusat</strong>
                         <p style="color: #475569; line-height: 1.7;">
-                            Soal yang diedit dari dashboard tersimpan di Supabase. Gunakan tombol muat ulang untuk mengambil data terbaru dari Supabase.
-                            Tombol JSON lokal hanya dipakai jika Anda memang ingin menimpa data Supabase dengan isi file JSON di repository.
-                        </p>
-                        <div style="display: flex; gap: 10px; flex-wrap: wrap;">
-                            <button id="reload-all-question-banks" class="btn btn-secondary" onclick="reloadAllQuestionBanks()">
-                                🔄 Muat Ulang Semua Soal dari Supabase
-                            </button>
-                            <button id="publish-local-question-banks" class="btn btn-danger" onclick="publishLocalQuestionBanks()">
-                                ⚠️ Timpa Supabase dengan JSON Lokal
-                            </button>
-                        </div>
-                        <p style="margin: 12px 0 0; color: #92400e; line-height: 1.6; font-size: 0.9rem;">
-                            <strong>Perhatian:</strong> tombol JSON lokal dapat menghapus perubahan dashboard yang belum ada di file JSON.
+                            Bank soal bersumber dari JSON di repository (folder data/question-bank/) dan disajikan lewat API berlogin.
+                            Panel ini read-only untuk soal: perubahan dilakukan lewat commit/PR ke repository, lalu deploy.
                         </p>
                     </div>
                 </div>

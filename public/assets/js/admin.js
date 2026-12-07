@@ -8,7 +8,6 @@ import {
     getCurrentSessionProfile,
     getSupabaseStatus,
     isSupabaseConfigured,
-    replaceQuestionBank,
     signInWithEmail,
     signOutUser,
     createRegistrationGroup,
@@ -440,20 +439,12 @@ async function switchAdminCategory(catId) {
 }
 
 async function loadQuestionsForCategory(catId) {
-    const cat = CATEGORIES[catId];
     try {
-        const remoteQuestions = await fetchQuestionBank(catId);
-        if (remoteQuestions.length > 0) {
-            questions = normalizeQuestions(remoteQuestions);
-            localStorage.setItem(cat.storageKey, JSON.stringify(questions));
-            return;
-        }
+        questions = normalizeQuestions(await fetchQuestionBank(catId));
     } catch (err) {
-        console.warn(`Bank soal ${catId} dari Supabase belum tersedia:`, err);
+        console.warn(`Bank soal ${catId} belum tersedia:`, err);
+        questions = [];
     }
-
-    questions = await loadStaticQuestionsForCategory(catId);
-    localStorage.setItem(cat.storageKey, JSON.stringify(questions));
 }
 
 function normalizeQuestions(loadedQuestions) {
@@ -470,170 +461,12 @@ function normalizeQuestions(loadedQuestions) {
     }));
 }
 
-async function loadStaticQuestionsForCategory(catId) {
-    const cat = CATEGORIES[catId];
-    const localData = localStorage.getItem(cat.storageKey);
-    let loadedQuestions = null;
 
-    if (localData) {
-        try {
-            const parsed = JSON.parse(localData);
-            if (Array.isArray(parsed) && parsed.length > 0 && parsed.some((q) => q.year !== undefined && q.year !== null)) {
-                loadedQuestions = parsed;
-            }
-        } catch (e) {
-            console.error("Gagal parse localStorage:", e);
-        }
-    }
 
-    if (!loadedQuestions) {
-        try {
-            const response = await fetch(cat.fileUrl, { cache: "no-store" });
-            if (!response.ok) throw new Error("Status HTTP: " + response.status);
-            loadedQuestions = await response.json();
-        } catch (err) {
-            loadedQuestions = getDefaultFallbackForCategory(catId);
-        }
-    }
 
-    return normalizeQuestions(loadedQuestions);
-}
 
-async function fetchBundledQuestionsForCategory(catId) {
-    const cat = CATEGORIES[catId];
-    const response = await fetch(`${cat.fileUrl}?v=${Date.now()}`, { cache: "no-store" });
-    if (!response.ok) throw new Error(`Gagal memuat ${cat.filename}: HTTP ${response.status}`);
-    const loadedQuestions = await response.json();
-    if (!Array.isArray(loadedQuestions)) {
-        throw new Error(`File ${cat.filename} tidak valid.`);
-    }
-    // Kategori yang belum ada soalnya memang file-nya kosong ([]).
-    // Itu bukan error: pemanggil yang memutuskan mau melewatinya.
-    return normalizeQuestions(loadedQuestions);
-}
 
-async function syncCurrentQuestionBank() {
-    if (!currentAdminProfile?.is_admin) {
-        showToast("🔒 Login admin diperlukan.");
-        return;
-    }
-    try {
-        const count = await replaceQuestionBank(currentAdminCategory, questions);
-        localStorage.setItem(CATEGORIES[currentAdminCategory].storageKey, JSON.stringify(questions));
-        showToast(`☁️ ${count} soal berhasil disimpan ke Supabase.`);
-    } catch (err) {
-        showToast(`❌ Gagal menyimpan bank soal: ${err.message}`);
-    }
-}
 
-async function reloadAllQuestionBanks() {
-    if (!currentAdminProfile?.is_admin) {
-        showToast("🔒 Login admin diperlukan.");
-        return;
-    }
-    const button = document.getElementById("reload-all-question-banks");
-    if (button) {
-        button.disabled = true;
-        button.textContent = "🔄 Memuat dari Supabase...";
-    }
-    try {
-        let total = 0;
-        for (const category of categoryList) {
-            const remoteQuestions = await fetchQuestionBank(category.id);
-            if (remoteQuestions.length > 0) {
-                const normalized = normalizeQuestions(remoteQuestions);
-                localStorage.setItem(category.storageKey, JSON.stringify(normalized));
-                total += normalized.length;
-            }
-        }
-        await switchAdminCategory(currentAdminCategory);
-        showToast(`✅ Data terbaru dimuat dari Supabase (${total} soal).`);
-    } catch (err) {
-        showToast(`❌ Gagal memuat soal dari Supabase: ${err.message}`);
-    } finally {
-        if (button) {
-            button.disabled = false;
-            button.textContent = "🔄 Muat Ulang Semua Soal dari Supabase";
-        }
-    }
-}
-
-async function publishLocalQuestionBanks() {
-    if (!currentAdminProfile?.is_admin) {
-        showToast("🔒 Login admin diperlukan.");
-        return;
-    }
-    const confirmed = confirm(
-        "JSON lokal akan menimpa seluruh soal di Supabase untuk semua bidang.\n\n" +
-        "Perubahan yang dibuat melalui dashboard tetapi belum ada di file JSON dapat hilang.\n\n" +
-        "Lanjutkan?"
-    );
-    if (!confirmed) return;
-
-    const button = document.getElementById("publish-local-question-banks");
-    if (button) {
-        button.disabled = true;
-        button.textContent = "☁️ Menerbitkan JSON lokal...";
-    }
-    try {
-        let total = 0;
-        const synced = [];
-        const skipped = [];
-        const failed = [];
-        // Satu kategori gagal/kosong tidak boleh menghentikan kategori lain,
-        // dan hasil tiap kategori dilaporkan supaya jelas mana yang sudah
-        // tersinkron, mana yang dilewati, dan mana yang gagal.
-        for (const category of categoryList) {
-            button.textContent = `☁️ Menerbitkan ${category.id}...`;
-            try {
-                const staticQuestions = await fetchBundledQuestionsForCategory(category.id);
-                if (staticQuestions.length === 0) {
-                    skipped.push(category.id);
-                    continue;
-                }
-                localStorage.setItem(category.storageKey, JSON.stringify(staticQuestions));
-                const count = await replaceQuestionBank(category.id, staticQuestions);
-                total += count;
-                synced.push(`${category.id} (${count} soal)`);
-            } catch (err) {
-                failed.push(`${category.id}: ${err.message}`);
-            }
-        }
-        await switchAdminCategory(currentAdminCategory);
-        const report = [
-            failed.length === 0
-                ? `✅ Sinkronisasi selesai: ${total} soal tersimpan ke Supabase.`
-                : `⚠️ Sinkronisasi selesai sebagian: ${total} soal tersimpan, ${failed.length} bidang gagal.`,
-            "",
-            `Tersinkron (${synced.length}): ${synced.join(", ") || "-"}`,
-            `Dilewati karena belum ada soal (${skipped.length}): ${skipped.join(", ") || "-"}`,
-            `Gagal (${failed.length}): ${failed.join("; ") || "-"}`,
-        ].join("\n");
-        alert(report);
-    } catch (err) {
-        showToast(`❌ Sinkronisasi gagal: ${err.message}`);
-    } finally {
-        if (button) {
-            button.disabled = false;
-            button.textContent = "⚠️ Timpa Supabase dengan JSON Lokal";
-        }
-    }
-}
-
-// Alias lama untuk kompatibilitas dengan pemanggilan dari browser lama.
-const syncAllQuestionBanks = publishLocalQuestionBanks;
-
-function persistQuestions() {
-    const cat = CATEGORIES[currentAdminCategory];
-    localStorage.setItem(cat.storageKey, JSON.stringify(questions));
-    populateYearFilter();
-    updateStats();
-    if (currentAdminProfile?.is_admin) {
-        replaceQuestionBank(currentAdminCategory, questions)
-            .then(() => showToast("☁️ Perubahan soal tersimpan di Supabase."))
-            .catch((err) => showToast(`⚠️ Soal tersimpan lokal, tetapi gagal ke Supabase: ${err.message}`));
-    }
-}
 
 function updateStats() {
     const total = questions.length;
@@ -686,7 +519,7 @@ function renderTable() {
             <td><div class="td-question">${escapeHtml(q.question)}</div>${q.image ? `<div class="table-img-badge"><img class="table-img-thumb" src="${escapeHtml(q.image)}" alt="thumb" onerror="this.style.display='none'" /> 🖼️ Gambar</div>` : ""}${q.reading ? `<div class="reading-subtext">${escapeHtml(q.reading)}</div>` : ""}${q.translation ? `<div class="explanation-subtext"><strong>Terjemahan:</strong> ${escapeHtml(q.translation)}</div>` : ""}${q.explanation ? `<div class="explanation-subtext"><strong>Alasan:</strong> ${escapeHtml(q.explanation)}</div>` : ""}</td>
             <td>${q.level === "senmonkyu" ? '<span style="display:inline-block;padding:3px 8px;border-radius:6px;background:#fef3c7;color:#92400e;font-weight:700;font-size:0.78rem;margin-bottom:4px;">⭐ 専門級</span>' : '<span style="display:inline-block;padding:3px 8px;border-radius:6px;background:#e0e7ff;color:#3730a3;font-weight:700;font-size:0.78rem;margin-bottom:4px;">🔰 初級</span>'}<div style="margin-top:6px;"><span style="display:inline-block;padding:2px 8px;border-radius:6px;background:#f1f5f9;color:#475569;font-weight:600;font-size:0.78rem;">📅 ${q.year || "Tahun ?"}</span></div></td>
             <td>${isTrue ? '<span class="badge-answer true">○ BENAR</span>' : '<span class="badge-answer false">✕ SALAH</span>'}</td>
-            <td><div class="table-actions"><button class="btn-icon edit" onclick="openEditModal(${q.id})" title="Ubah Soal">✏️ Edit</button><button class="btn-icon delete" onclick="deleteQuestion(${q.id})" title="Hapus Soal">🗑️ Hapus</button></div></td>`;
+            <td><span style="color:#64748b;font-size:0.82rem;">Read-only</span></td>`;
         tbody.appendChild(tr);
     });
 }
@@ -721,91 +554,13 @@ function clearFormImage() {
     handleImageInputManual("");
 }
 
-function openAddModal() {
-    editingId = null;
-    const catName = CATEGORIES[currentAdminCategory].name;
-    document.getElementById("modal-title").textContent = `Tambah Soal Baru (${catName})`;
-    document.getElementById("form-id").value = getNextId();
-    document.getElementById("form-level").value = document.getElementById("filter-level")?.value === "senmonkyu" ? "senmonkyu" : "shokyu";
-    document.getElementById("form-year").value = document.getElementById("filter-year")?.value !== "all" ? document.getElementById("filter-year").value : "2024";
-    document.getElementById("form-question").value = "";
-    document.getElementById("form-reading").value = "";
-    document.getElementById("form-translation").value = "";
-    clearFormImage();
-    document.getElementById("answer-true").checked = true;
-    document.getElementById("form-explanation").value = "";
-    document.getElementById("modal-form").classList.add("open");
-}
 
-function openEditModal(id) {
-    const q = questions.find((item) => item.id === id);
-    if (!q) return;
-    editingId = id;
-    document.getElementById("modal-title").textContent = "Ubah Soal #" + q.id;
-    document.getElementById("form-id").value = q.id;
-    document.getElementById("form-level").value = q.level || "shokyu";
-    document.getElementById("form-year").value = q.year || "";
-    document.getElementById("form-question").value = q.question || "";
-    document.getElementById("form-reading").value = q.reading || "";
-    document.getElementById("form-translation").value = q.translation || "";
-    document.getElementById("form-image").value = q.image || "";
-    handleImageInputManual(q.image || "");
-    if (q.answer === "○") document.getElementById("answer-true").checked = true;
-    else document.getElementById("answer-false").checked = true;
-    document.getElementById("form-explanation").value = q.explanation || "";
-    document.getElementById("modal-form").classList.add("open");
-}
 
 function closeModal() {
     document.getElementById("modal-form").classList.remove("open");
 }
 
-function handleFormSubmit(e) {
-    e.preventDefault();
-    const id = parseInt(document.getElementById("form-id").value, 10);
-    const levelVal = document.getElementById("form-level").value;
-    const yearVal = parseInt(document.getElementById("form-year").value, 10) || null;
-    const questionText = document.getElementById("form-question").value.trim();
-    const readingText = document.getElementById("form-reading").value.trim();
-    const translationText = document.getElementById("form-translation").value.trim();
-    const imageText = document.getElementById("form-image").value.trim();
-    const answerVal = document.querySelector('input[name="form-answer"]:checked').value;
-    const explanationText = document.getElementById("form-explanation").value.trim();
 
-    if (!questionText) {
-        alert("Teks pertanyaan tidak boleh kosong.");
-        return;
-    }
-
-    if (editingId !== null) {
-        const index = questions.findIndex((q) => q.id === editingId);
-        if (index !== -1) {
-            questions[index] = { id, level: levelVal, year: yearVal, question: questionText, reading: readingText, translation: translationText, image: imageText, answer: answerVal, explanation: explanationText };
-            showToast("✅ Soal berhasil diperbarui.");
-        }
-    } else {
-        const exists = questions.some((q) => q.id === id);
-        const finalId = exists ? getNextId() : id;
-        questions.push({ id: finalId, level: levelVal, year: yearVal, question: questionText, reading: readingText, translation: translationText, image: imageText, answer: answerVal, explanation: explanationText });
-        showToast("🎉 Soal baru berhasil ditambahkan.");
-    }
-
-    questions.sort((a, b) => a.id - b.id);
-    persistQuestions();
-    closeModal();
-    renderTable();
-}
-
-function deleteQuestion(id) {
-    const q = questions.find((item) => item.id === id);
-    if (!q) return;
-    if (confirm(`Apakah Anda yakin ingin menghapus Soal #${q.id}?\n\n"${q.question}"`)) {
-        questions = questions.filter((item) => item.id !== id);
-        persistQuestions();
-        renderTable();
-        showToast("🗑️ Soal berhasil dihapus.");
-    }
-}
 
 function getNextId() {
     if (questions.length === 0) return 1;
@@ -824,53 +579,7 @@ function exportQuestionsJSON() {
     showToast(`💾 File ${cat.downloadName} berhasil diunduh.`);
 }
 
-function importQuestionsJSON(event) {
-    const file = event.target.files[0];
-    if (!file) return;
-    const cat = CATEGORIES[currentAdminCategory];
-    const reader = new FileReader();
-    reader.onload = function (loadEvent) {
-        try {
-            const importedData = JSON.parse(loadEvent.target.result);
-            if (!Array.isArray(importedData)) throw new Error("Format JSON harus berupa array.");
-            const valid = importedData.every((q) => q.question && q.answer);
-            if (!valid) {
-                alert("File JSON tidak sesuai format.");
-                return;
-            }
-            if (confirm(`Impor ${importedData.length} soal dari file "${file.name}" ke bidang "${cat.name}"? Data local browser saat ini akan digantikan.`)) {
-                questions = importedData.map((q, idx) => ({
-                    id: q.id || idx + 1,
-                    level: q.level || "shokyu",
-                    year: q.year ? Number(q.year) : null,
-                    question: q.question || "",
-                    reading: q.reading || "",
-                    translation: q.translation || q.explanation || "",
-                    image: q.image || "",
-                    answer: q.answer || "○",
-                    explanation: q.explanation || "",
-                }));
-                persistQuestions();
-                renderTable();
-                showToast(`📂 Berhasil mengimpor ${importedData.length} soal.`);
-            }
-        } catch (err) {
-            alert("Gagal membaca file JSON: " + err.message);
-        }
-        event.target.value = "";
-    };
-    reader.readAsText(file);
-}
 
-function resetToDefault() {
-    const cat = CATEGORIES[currentAdminCategory];
-    if (confirm(`Reset bank soal "${cat.name}" ke data bawaan lokal?`)) {
-        questions = getDefaultFallbackForCategory(currentAdminCategory);
-        persistQuestions();
-        renderTable();
-        showToast(`🔄 Bank soal ${cat.name} direset ke data bawaan.`);
-    }
-}
 
 function populateYearFilter() {
     const filterYear = document.getElementById("filter-year");
@@ -1036,20 +745,6 @@ function escapeHtml(text) {
     return text.replace(/[&<>"']/g, (m) => map[m]);
 }
 
-function getDefaultFallbackForCategory(catId) {
-    if (!CATEGORIES[catId] || catId === "kensetsu") return [];
-    if (catId === "shisetsu-engei") {
-        return [
-            { id: 1, level: "shokyu", year: 2024, question: "おんしつ の なか の おんど が たかすぎるとき は、てんそう や そくそう を あけて かんき します。", reading: "Onshitsu no naka no ondo ga takasugiru toki wa, tensō ya sokusō o akete kanki shimasu.", image: getImageUrl("greenhouse_ventilation.svg"), answer: "○", explanation: "Benar." },
-            { id: 2, level: "shokyu", year: 2024, question: "かんすい（みずやり）は、ひ が くれて よる に なって から たっぷり おこないます。", reading: "Kansui (mizuyari) wa, hi ga kurete yoru ni natte kara tappuri okonaimasu.", image: "", answer: "×", explanation: "Salah." },
-        ];
-    }
-    if (catId === "sozai-kako") return [
-        { id: 1, level: "shokyu", year: 2024, question: "あぶら で あげた ころっけ や、ごまあえ は、そうざい です。", reading: "Abura de ageta korokke ya, gomaae wa, sōzai desu.", image: "", answer: "○", explanation: "Kroket goreng termasuk souzai." },
-        { id: 2, level: "shokyu", year: 2024, question: "むした しゅうまい や、すのもの は、そうざい です。", reading: "Mushita shūmai ya, sunomono wa, sōzai desu.", image: "", answer: "○", explanation: "Shumai kukus termasuk souzai." },
-    ];
-    return [];
-}
 
 window.handleAuthSubmit = handleAuthSubmit;
 window.logoutAdmin = logoutAdmin;
@@ -1058,16 +753,6 @@ window.switchAdminCategory = switchAdminCategory;
 window.handleImageInputManual = handleImageInputManual;
 window.handleImageFileUpload = handleImageFileUpload;
 window.clearFormImage = clearFormImage;
-window.openAddModal = openAddModal;
-window.openEditModal = openEditModal;
 window.closeModal = closeModal;
-window.handleFormSubmit = handleFormSubmit;
-window.deleteQuestion = deleteQuestion;
 window.exportQuestionsJSON = exportQuestionsJSON;
-window.importQuestionsJSON = importQuestionsJSON;
-window.resetToDefault = resetToDefault;
-window.syncCurrentQuestionBank = syncCurrentQuestionBank;
-window.syncAllQuestionBanks = syncAllQuestionBanks;
-window.reloadAllQuestionBanks = reloadAllQuestionBanks;
-window.publishLocalQuestionBanks = publishLocalQuestionBanks;
 window.deleteSelectedScores = deleteSelectedScores;

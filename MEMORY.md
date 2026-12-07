@@ -56,3 +56,5 @@ Tambahkan finish di samping pembagian phase. Contoh 育林 + 養豚 (finish). Ke
 - Total bank soal lokal: 1.512 soal dalam 24 kategori (12 kategori terisi, 12 masih kosong).
 - Validator diperketat: reading/terjemahan/penjelasan wajib non-kosong, reading tidak boleh mengandung digit, duplikat dalam set yang sama ditolak, year harus `null` atau 2010-2100.
 - Supabase: jalankan `sql/migration-year-nullable.sql` sekali di SQL Editor agar kolom `question_bank.year` menerima `null` sebelum sinkronisasi JSON ke Supabase.
+
+- Bank soal ditutup: JSON soal dipindah dari `public/data/question-bank/` ke `data/question-bank/`, disajikan Worker lewat `/api/questions/<kategori>` hanya untuk user login yang approved (atau admin). Frontend/admin tidak lagi membaca JSON statis, localStorage soal, atau fallback hardcode; panel admin soal read-only. Repo perlu diubah jadi private manual di GitHub Settings. Tabel Supabase `question_bank` tidak lagi dipakai aplikasi.

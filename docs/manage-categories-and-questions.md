@@ -7,7 +7,7 @@ Panduan ini berlaku untuk struktur proyek per 3 September 2026.
 Untuk menambah bidang baru, sekarang cukup ada 2 hal:
 
 1. Tambah metadata bidang di `public/data/question-bank/categories.json`
-2. Buat file soal `public/data/question-bank/questions-<id>.json`
+2. Buat file soal `data/question-bank/questions-<id>.json`
 
 Supaya lebih cepat, pakai script:
 
@@ -24,7 +24,7 @@ Contoh:
 Script itu akan:
 
 - menambah entry baru ke `categories.json`
-- membuat file `public/data/question-bank/questions-nougyou.json`
+- membuat file `data/question-bank/questions-nougyou.json`
 
 ## Menambah Satu Soal dari Terminal
 
@@ -57,7 +57,7 @@ Sebelum deploy, cek semua file JSON dengan:
 Atau validasi satu file saja:
 
 ```bash
-./scripts/validate-question-bank.sh public/data/question-bank/questions-sozai-kako.json
+./scripts/validate-question-bank.sh data/question-bank/questions-sozai-kako.json
 ```
 
 Validator akan mengecek:
@@ -135,7 +135,7 @@ Field yang dipakai:
 - Kartu bidang di halaman depan dibuat otomatis dari `categories.json`
 - Dropdown bidang di admin juga dibuat otomatis dari file yang sama
 - Hitungan jumlah soal di kartu akan mengikuti isi file JSON bidang
-- Setelah schema `question_bank` dibuat di Supabase dan sinkronisasi awal dilakukan, edit soal dari admin otomatis disimpan ke Supabase.
+- Panel admin read-only untuk soal. Perubahan soal dilakukan lewat edit JSON di `data/question-bank/` lalu commit/PR dan deploy; API Worker menyajikan versi terbaru ke user yang login.
 - `localStorage` dan file JSON tetap dipakai sebagai fallback jika Supabase tidak tersedia.
 - Gunakan tab **Setup** → **Sinkronkan Semua Soal** untuk migrasi awal seluruh bank soal JSON ke Supabase.
 
