@@ -2734,3 +2734,19 @@ main {
 #screen-config #config-step-year .config-summary {
     margin-top: 20px;
 }
+
+/* Pilihan ganda (senmonkyu) */
+#mc-container {
+    grid-template-columns: 1fr;
+}
+.mc-btn {
+    justify-content: flex-start;
+    text-align: left;
+    font-size: 1.05rem;
+}
+.mc-btn .mc-text small {
+    display: block;
+    font-size: 0.85rem;
+    font-weight: 500;
+    opacity: 0.75;
+}

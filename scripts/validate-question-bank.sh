@@ -103,7 +103,29 @@ function validateQuestionFile(filePath) {
       }
     }
 
-    if (!allowedAnswers.has(item.answer)) {
+    if (item.type !== undefined && !["truefalse", "choice"].includes(item.type)) {
+      errors.push(`${label}: type harus "truefalse" atau "choice"`);
+    }
+
+    if (item.type === "choice") {
+      if (!Array.isArray(item.choices) || item.choices.length < 2 || item.choices.length > 4) {
+        errors.push(`${label}: choices wajib array 2-4 opsi untuk soal pilihan ganda`);
+      } else {
+        item.choices.forEach((choice, choiceIndex) => {
+          for (const field of ["text", "reading", "translation"]) {
+            if (typeof choice?.[field] !== "string" || choice[field].trim() === "") {
+              errors.push(`${label}: choices[${choiceIndex}].${field} wajib string non-kosong`);
+            }
+          }
+          if (typeof choice?.reading === "string" && /[0-9０-９]/.test(choice.reading)) {
+            errors.push(`${label}: choices[${choiceIndex}].reading tidak boleh mengandung angka digit`);
+          }
+        });
+        if (!item.choices.some((_, choiceIndex) => String(choiceIndex + 1) === String(item.answer))) {
+          errors.push(`${label}: answer pilihan ganda harus nomor opsi yang valid ("1"-"${item.choices.length}")`);
+        }
+      }
+    } else if (!allowedAnswers.has(item.answer)) {
       errors.push(`${label}: answer harus ○ atau ×`);
     }
 
