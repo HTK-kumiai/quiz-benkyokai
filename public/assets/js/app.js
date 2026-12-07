@@ -578,18 +578,15 @@ function render() {
     btnFalse.className = "choice-btn";
     feedback.style.display = "none";
     feedback.className = "feedback-box";
+    renderChoiceButtons(q);
 
     const record = userAnswers[q.id];
     if (record) {
         // Soal sudah dijawab — tampilkan visual dan kunci jawaban
         applyAnswerVisuals(q, record.chosen, record.isCorrect);
-        // KUNCI: nonaktifkan tombol agar jawaban tidak bisa diubah
-        btnTrue.disabled = true;
-        btnFalse.disabled = true;
+        setAnswerButtonsDisabled(true);
     } else {
-        // Belum dijawab — aktifkan tombol
-        btnTrue.disabled = false;
-        btnFalse.disabled = false;
+        setAnswerButtonsDisabled(false);
     }
 
     document.getElementById("back").disabled = position <= 0;
@@ -628,9 +625,7 @@ function selectAnswer(choice) {
     applyAnswerVisuals(q, choice, isCorrect);
     updateScoreStats();
 
-    // Nonaktifkan tombol setelah menjawab
-    document.getElementById("btn-true").disabled = true;
-    document.getElementById("btn-false").disabled = true;
+    setAnswerButtonsDisabled(true);
 
     // Cek apakah ini soal terakhir yang belum dijawab
     // (semua soal sudah muncul dan semua sudah dijawab)
@@ -749,6 +744,42 @@ async function showResults() {
 // ============================================================
 // APPLY VISUAL JAWABAN
 // ============================================================
+function isChoiceQuestion(q) {
+    return q.type === "choice" && Array.isArray(q.choices) && q.choices.length > 0;
+}
+
+function renderChoiceButtons(q) {
+    const tfContainer = document.getElementById("tf-container");
+    const mcContainer = document.getElementById("mc-container");
+    if (!mcContainer) return;
+    if (!isChoiceQuestion(q)) {
+        mcContainer.style.display = "none";
+        mcContainer.innerHTML = "";
+        if (tfContainer) tfContainer.style.display = "";
+        return;
+    }
+    if (tfContainer) tfContainer.style.display = "none";
+    mcContainer.style.display = "";
+    mcContainer.innerHTML = "";
+    q.choices.forEach((choice, idx) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "choice-btn mc-btn";
+        btn.dataset.choice = String(idx + 1);
+        btn.innerHTML = `<span class="symbol">${["①", "②", "③", "④"][idx] || idx + 1}</span><span class="mc-text">${escapeHtml(choice.text)}${choice.translation ? `<small>${escapeHtml(choice.translation)}</small>` : ""}</span>`;
+        btn.onclick = () => selectAnswer(String(idx + 1));
+        mcContainer.appendChild(btn);
+    });
+}
+
+function setAnswerButtonsDisabled(disabled) {
+    document.getElementById("btn-true").disabled = disabled;
+    document.getElementById("btn-false").disabled = disabled;
+    document.querySelectorAll("#mc-container .mc-btn").forEach((btn) => {
+        btn.disabled = disabled;
+    });
+}
+
 function applyAnswerVisuals(q, choice, isCorrect) {
     const btnTrue = document.getElementById("btn-true");
     const btnFalse = document.getElementById("btn-false");
@@ -758,6 +789,27 @@ function applyAnswerVisuals(q, choice, isCorrect) {
 
     btnTrue.className = "choice-btn";
     btnFalse.className = "choice-btn";
+    document.querySelectorAll("#mc-container .mc-btn").forEach((btn) => {
+        btn.classList.remove("correct", "wrong", "reveal-correct");
+    });
+
+    if (isChoiceQuestion(q)) {
+        document.querySelectorAll("#mc-container .mc-btn").forEach((btn) => {
+            if (btn.dataset.choice === choice) {
+                btn.classList.add(isCorrect ? "correct" : "wrong");
+            } else if (!isCorrect && btn.dataset.choice === String(q.answer)) {
+                btn.classList.add("reveal-correct");
+            }
+        });
+        feedback.className = "feedback-box " + (isCorrect ? "correct-box" : "wrong-box");
+        feedbackTitle.innerHTML = isCorrect
+            ? "🎉 <span>Jawaban Kamu Tepat! (Benar)</span>"
+            : "❌ <span>Jawaban Kamu Kurang Tepat!</span>";
+        const correctChoice = q.choices[Number(q.answer) - 1];
+        feedbackExplanation.innerHTML = `<strong>Kunci Jawaban: ${["①", "②", "③", "④"][Number(q.answer) - 1] || q.answer} ${escapeHtml(correctChoice?.text || "")}</strong>${q.explanation ? `<div class="feedback-reason">${escapeHtml(q.explanation)}</div>` : ""}`;
+        feedback.style.display = "block";
+        return;
+    }
 
     if (isCorrect) {
         if (choice === "○") {

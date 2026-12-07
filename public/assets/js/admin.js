@@ -455,6 +455,8 @@ function normalizeQuestions(loadedQuestions) {
         reading: q.reading || "",
         translation: q.translation || q.explanation || "",
         image: q.image || "",
+        type: q.type || "truefalse",
+        choices: q.choices || null,
         answer: q.answer || "○",
         explanation: q.explanation || "",
     }));
@@ -513,11 +515,17 @@ function renderTable() {
     filtered.forEach((q) => {
         const tr = document.createElement("tr");
         const isTrue = q.answer === "○";
+        const answerBadge = q.type === "choice"
+            ? `<span class="badge-answer true">${["①", "②", "③", "④"][Number(q.answer) - 1] || q.answer} ${escapeHtml(q.choices?.[Number(q.answer) - 1]?.text || "")}</span>`
+            : isTrue ? '<span class="badge-answer true">○ BENAR</span>' : '<span class="badge-answer false">✕ SALAH</span>';
+        const choicesText = q.type === "choice" && q.choices
+            ? `<div class="explanation-subtext"><strong>Pilihan:</strong> ${q.choices.map((c, i) => `${["①", "②", "③", "④"][i]} ${escapeHtml(c.text)}`).join(" / ")}</div>`
+            : "";
         tr.innerHTML = `
             <td class="td-id">#${q.id}</td>
-            <td><div class="td-question">${escapeHtml(q.question)}</div>${q.image ? `<div class="table-img-badge"><img class="table-img-thumb" src="${escapeHtml(q.image)}" alt="thumb" onerror="this.style.display='none'" /> 🖼️ Gambar</div>` : ""}${q.reading ? `<div class="reading-subtext">${escapeHtml(q.reading)}</div>` : ""}${q.translation ? `<div class="explanation-subtext"><strong>Terjemahan:</strong> ${escapeHtml(q.translation)}</div>` : ""}${q.explanation ? `<div class="explanation-subtext"><strong>Alasan:</strong> ${escapeHtml(q.explanation)}</div>` : ""}</td>
+            <td><div class="td-question">${escapeHtml(q.question)}</div>${q.image ? `<div class="table-img-badge"><img class="table-img-thumb" src="${escapeHtml(q.image)}" alt="thumb" onerror="this.style.display='none'" /> 🖼️ Gambar</div>` : ""}${q.reading ? `<div class="reading-subtext">${escapeHtml(q.reading)}</div>` : ""}${q.translation ? `<div class="explanation-subtext"><strong>Terjemahan:</strong> ${escapeHtml(q.translation)}</div>` : ""}${choicesText}${q.explanation ? `<div class="explanation-subtext"><strong>Alasan:</strong> ${escapeHtml(q.explanation)}</div>` : ""}</td>
             <td>${q.level === "senmonkyu" ? '<span style="display:inline-block;padding:3px 8px;border-radius:6px;background:#fef3c7;color:#92400e;font-weight:700;font-size:0.78rem;margin-bottom:4px;">⭐ 専門級</span>' : '<span style="display:inline-block;padding:3px 8px;border-radius:6px;background:#e0e7ff;color:#3730a3;font-weight:700;font-size:0.78rem;margin-bottom:4px;">🔰 初級</span>'}<div style="margin-top:6px;"><span style="display:inline-block;padding:2px 8px;border-radius:6px;background:#f1f5f9;color:#475569;font-weight:600;font-size:0.78rem;">📅 ${questionSetKey(q) || "Tahun ?"}</span></div></td>
-            <td>${isTrue ? '<span class="badge-answer true">○ BENAR</span>' : '<span class="badge-answer false">✕ SALAH</span>'}</td>
+            <td>${answerBadge}</td>
             <td><span style="color:#64748b;font-size:0.82rem;">Read-only</span></td>`;
         tbody.appendChild(tr);
     });

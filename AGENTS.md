@@ -19,7 +19,9 @@
    - `question`: teks Jepang asli
    - `reading`: romaji hasil konfirmasi
    - `image`: string kosong jika tidak ada gambar
-   - `answer`: `○` atau `×`
+   - `answer`: `○` atau `×`; untuk pilihan ganda nomor opsi sebagai string (`"1"`-`"3"`)
+   - `type`: opsional, `"truefalse"` (default) atau `"choice"` untuk pilihan ganda (umumnya senmonkyu)
+   - `choices`: wajib untuk `type: "choice"`, array opsi `{text, reading, translation}`
    - `translation`: isi terjemahan bahasa Indonesia
    - `explanation`: alasan mengapa jawaban tersebut benar atau salah
 2. Jika kategori belum ada, tambahkan metadata ke `public/data/question-bank/categories.json` dengan `id`, `title`, `name`, `shortName`, `subtitle`, `description`, `icon`, dan `filename`.
