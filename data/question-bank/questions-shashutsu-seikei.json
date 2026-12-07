@@ -2,7 +2,7 @@
   {
     "id": 1,
     "level": "shokyu",
-    "year": null,
+    "year": 2023,
     "question": "プラスチックせいけい　で　ざいりょうを　とかす　おんどは　100℃より　ひくいです。",
     "reading": "Purasuchikku seikei de zairyou wo tokasu ondo wa hyaku do yori hikui desu.",
     "translation": "Pada pencetakan plastik, suhu untuk melelehkan bahan lebih rendah dari 100°C.",
@@ -13,7 +13,7 @@
   {
     "id": 2,
     "level": "shokyu",
-    "year": null,
+    "year": 2023,
     "question": "かながたおんど　は　シリンダおんど　よりも　ひくくします。",
     "reading": "Kanagata ondo wa shirinda ondo yori mo hikuku shimasu.",
     "translation": "Suhu cetakan dibuat lebih rendah daripada suhu silinder.",
@@ -24,7 +24,7 @@
   {
     "id": 3,
     "level": "shokyu",
-    "year": null,
+    "year": 2023,
     "question": "かたじめあつが　ちいさすぎると　せいけいひん　に　バリが　でやすく　なります。",
     "reading": "Katajimeatsu ga chiisasugiru to seikeihin ni bari ga deyasuku narimasu.",
     "translation": "Jika tekanan penjepit cetakan terlalu kecil, produk cetakan mudah mengalami burr (bari).",
@@ -35,7 +35,7 @@
   {
     "id": 4,
     "level": "shokyu",
-    "year": null,
+    "year": 2023,
     "question": "スクリューはいあつとは　しゅしゅつあつりょく　の　ことです。",
     "reading": "Sukuryuu no haiatsu to wa shashutsu atsuryoku no koto desu.",
     "translation": "Tekanan balik (back pressure) sekrup adalah tekanan injeksi.",
@@ -46,7 +46,7 @@
   {
     "id": 5,
     "level": "shokyu",
-    "year": null,
+    "year": 2023,
     "question": "ほあつじかん　は　しゃしゅつじかん　よりも　ながいです。",
     "reading": "Hoatsu jikan wa shashutsu jikan yori mo nagai desu.",
     "translation": "Waktu penahanan tekanan (holding time) lebih lama daripada waktu injeksi.",
@@ -57,7 +57,7 @@
   {
     "id": 6,
     "level": "shokyu",
-    "year": null,
+    "year": 2023,
     "question": "ながれ　の　わるい　ざいりょう　を　せいけいする　ときは　シリンダおんど　を　たかく　すると　よいです。",
     "reading": "Nagare no warui zairyou wo seikei suru toki wa shirinda ondo wo takaku suru to yoi desu.",
     "translation": "Saat mencetak bahan yang alirannya buruk, sebaiknya suhu silinder dinaikkan.",
@@ -68,7 +68,7 @@
   {
     "id": 7,
     "level": "shokyu",
-    "year": null,
+    "year": 2023,
     "question": "ゲートしあげ　には　ニッパ　も　つかいます。",
     "reading": "Geeto shiage ni wa nippa mo tsukaimasu.",
     "translation": "Untuk finishing gate, tang potong (nipper) juga digunakan.",
@@ -79,7 +79,7 @@
   {
     "id": 8,
     "level": "shokyu",
-    "year": null,
+    "year": 2023,
     "question": "ABSじゅしせいけいひん　には　あなあけは　できません。",
     "reading": "ABS jushi seikeihin ni wa anaake wa dekimasen.",
     "translation": "Produk cetakan resin ABS tidak dapat dilubangi.",
@@ -90,7 +90,7 @@
   {
     "id": 9,
     "level": "shokyu",
-    "year": null,
+    "year": 2023,
     "question": "せいけいひんの　つやだしを　するときは　やわらかい　バフ　を　つかいます。",
     "reading": "Seikeihin no tsuyadashi wo suru toki wa yawarakai bafu wo tsukaimasu.",
     "translation": "Saat mengilapkan produk cetakan, digunakan buff yang lembut.",
@@ -101,7 +101,7 @@
   {
     "id": 10,
     "level": "shokyu",
-    "year": null,
+    "year": 2023,
     "question": "せいけいひん　すんぽう　は　かながたすんぽう　より　おおきく　なります。",
     "reading": "Seikeihin sunpou wa kanagata sunpou yori ookiku narimasu.",
     "translation": "Dimensi produk cetakan menjadi lebih besar daripada dimensi cetakan.",
@@ -112,7 +112,7 @@
   {
     "id": 11,
     "level": "shokyu",
-    "year": null,
+    "year": 2023,
     "question": "50.5　+0.15ｍｍ　とは　50.4ｍｍ～50.65ｍｍを　あらわしています。",
     "reading": "Gojuu ten go purasu zero ten ichi go mirimeetoru to wa gojuu ten yon mirimeetoru kara gojuu ten roku go mirimeetoru wo arawashite imasu.",
     "translation": "50,5 +0,15 mm menunjukkan rentang 50,4 mm sampai 50,65 mm.",
@@ -123,7 +123,7 @@
   {
     "id": 12,
     "level": "shokyu",
-    "year": null,
+    "year": 2023,
     "question": "ずめんすんぽう　が18.3 ± 0.25ｍｍ　のときは　18.05ｍｍ　のせいひん　は　ごうかくひん　です。",
     "reading": "Zumen sunpou ga juu hachi ten san purasu mainasu zero ten ni go mirimeetoru no toki wa juu hachi ten zero go mirimeetoru no seihin wa goukakuhin desu.",
     "translation": "Jika dimensi gambar 18,3 ± 0,25 mm, produk 18,05 mm adalah produk yang lulus.",
@@ -134,7 +134,7 @@
   {
     "id": 13,
     "level": "shokyu",
-    "year": null,
+    "year": 2023,
     "question": "せいけいひん　は24じかん　たってから　そくてい　するのが　よいです。",
     "reading": "Seikeihin wa nijuuyon jikan tatte kara sokutei suru no ga yoi desu.",
     "translation": "Produk cetakan sebaiknya diukur setelah lewat 24 jam.",
@@ -145,7 +145,7 @@
   {
     "id": 14,
     "level": "shokyu",
-    "year": null,
+    "year": 2023,
     "question": "ノギスで　せいけいひん　を　そくていするときは　つよく　もの　を　はさんで　めもり　を　よみとります。",
     "reading": "Nogisu de seikeihin wo sokutei suru toki wa tsuyoku mono wo hasande memori wo yomitomimasu.",
     "translation": "Saat mengukur produk cetakan dengan jangka sorong, benda dijepit kuat-kuat lalu skalanya dibaca.",
@@ -156,7 +156,7 @@
   {
     "id": 15,
     "level": "shokyu",
-    "year": null,
+    "year": 2023,
     "question": "ポリスチレン　の　せいけいひん　は　もえません。",
     "reading": "Porisuchiren no seikeihin wa moemasen.",
     "translation": "Produk cetakan polistirena tidak terbakar.",
@@ -167,7 +167,7 @@
   {
     "id": 16,
     "level": "shokyu",
-    "year": null,
+    "year": 2023,
     "question": "ペレット　とは　せいけいざいりょう　の　つぶの　ことです。",
     "reading": "Peretto to wa seikei zairyou no tsubu no koto desu.",
     "translation": "Pelet adalah butiran bahan cetakan.",
@@ -178,7 +178,7 @@
   {
     "id": 17,
     "level": "shokyu",
-    "year": null,
+    "year": 2023,
     "question": "ポリエチレンの　せいけいひん　は　かるくて　われにくいです。",
     "reading": "Poriechiren no seikeihin wa karukute warinikui desu.",
     "translation": "Produk cetakan polietilena ringan dan sulit pecah.",
@@ -189,7 +189,7 @@
   {
     "id": 18,
     "level": "shokyu",
-    "year": null,
+    "year": 2023,
     "question": "さぎょう　を　するときは　うごきやすければ　どのような　ふくそう　を　していても　よいです。",
     "reading": "Sagyou wo suru toki wa ugokiyasukereba dono you na fukusou wo shite ite mo yoi desu.",
     "translation": "Saat bekerja, pakaian apa pun boleh asalkan mudah bergerak.",
@@ -200,7 +200,7 @@
   {
     "id": 19,
     "level": "shokyu",
-    "year": null,
+    "year": 2023,
     "question": "きかいを　つかう　ときには　てんけん　を　します。",
     "reading": "Kikai wo tsukau toki ni wa tenken wo shimasu.",
     "translation": "Saat menggunakan mesin, dilakukan pemeriksaan (tenken).",
@@ -211,7 +211,7 @@
   {
     "id": 20,
     "level": "shokyu",
-    "year": null,
+    "year": 2023,
     "question": "フォークリフトで　ものを　はこぶときに　パレット　の　うえに　ひとが　のっていても　よいです。",
     "reading": "Fookurifuto de mono wo hakobu toki ni paretto no ue ni hito ga notte ite mo yoi desu.",
     "translation": "Saat mengangkut barang dengan forklift, orang boleh naik di atas palet.",
