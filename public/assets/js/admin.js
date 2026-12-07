@@ -100,8 +100,6 @@ function setupAdminEvents() {
     document.getElementById("filter-level")?.addEventListener("change", renderTable);
     document.getElementById("filter-year")?.addEventListener("change", renderTable);
     document.getElementById("filter-answer")?.addEventListener("change", renderTable);
-    document.getElementById("question-form")?.addEventListener("submit", handleFormSubmit);
-    document.getElementById("import-file-input")?.addEventListener("change", importQuestionsJSON);
     document.getElementById("search-score-input")?.addEventListener("input", () => renderScoresTable());
     document.getElementById("filter-score-category")?.addEventListener("change", () => renderScoresTable());
     document.getElementById("registration-group-form")?.addEventListener("submit", handleRegistrationGroupSubmit);
