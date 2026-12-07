@@ -72,6 +72,10 @@ function validateQuestionFile(filePath) {
       errors.push(`${label}: year harus null (tidak diketahui) atau integer 2010-2100`);
     }
 
+    if ("variant" in item && item.variant !== null && (typeof item.variant !== "string" || item.variant.trim() === "")) {
+      errors.push(`${label}: variant harus null atau string non-kosong, mis. "1" untuk set 2023-1`);
+    }
+
     if (typeof item.question !== "string" || item.question.trim() === "") {
       errors.push(`${label}: question wajib string non-kosong`);
     }
@@ -91,9 +95,9 @@ function validateQuestionFile(filePath) {
     }
 
     if (typeof item.question === "string" && item.question.trim() !== "") {
-      const dupKey = [item.level, item.year, item.question.replace(/\s+/g, "")].join("|");
+      const dupKey = [item.level, item.year, item.variant || "", item.question.replace(/\s+/g, "")].join("|");
       if (seenQuestions.has(dupKey)) {
-        errors.push(`${label}: duplikat soal dalam set level+tahun yang sama dengan item #${seenQuestions.get(dupKey)}`);
+        errors.push(`${label}: duplikat soal dalam set level+tahun+varian yang sama dengan item #${seenQuestions.get(dupKey)}`);
       } else {
         seenQuestions.set(dupKey, index + 1);
       }
