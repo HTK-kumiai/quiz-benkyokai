@@ -13,6 +13,7 @@ import {
     createRegistrationGroup,
     updateRegistrationGroupActive,
     moveProfilesToRegistrationGroup,
+    setUserAdmin,
 } from "./supabase-client.js";
 import { buildCategoryMap, getImageUrl, loadCategories } from "./category-config.js";
 
@@ -328,9 +329,10 @@ async function renderProfilesTable() {
         pageProfiles.forEach((profile) => {
             const tr = document.createElement("tr");
             const created = profile.created_at ? new Date(profile.created_at).toLocaleString("id-ID", { dateStyle: "medium", timeStyle: "short" }) : "—";
+            const isSelf = profile.id === currentAdminProfile.id;
             const actions = profile.is_admin
-                ? `<span style="color:#64748b;font-size:.85rem;">Admin</span>`
-                    : "<span style=\"color:#64748b;font-size:.85rem;\">Diatur oleh status grup</span>";
+                ? `<span style="color:#64748b;font-size:.85rem;">Admin</span>${isSelf ? "" : ` <button type="button" class="btn-admin-toggle" data-profile-id="${escapeHtml(String(profile.id))}" data-make-admin="0">Turunkan</button>`}`
+                : `<button type="button" class="btn-admin-toggle" data-profile-id="${escapeHtml(String(profile.id))}" data-make-admin="1">Jadikan admin</button>`;
             const groupStatus = profile.is_admin || activeByGroup[(profile.group_name || "").trim().toLowerCase()] === true;
             tr.innerHTML = `<td>${profile.is_admin ? "" : `<input type="checkbox" class="profile-checkbox" data-profile-id="${escapeHtml(String(profile.id))}" ${selectedProfileIds.has(profile.id) ? "checked" : ""} />`}</td>
                 <td><strong>${escapeHtml(profile.name || "—")}</strong></td>
@@ -338,6 +340,21 @@ async function renderProfilesTable() {
                 <td>${escapeHtml(profile.group_name || "—")}</td>
                 <td style="font-weight:700;color:${groupStatus ? "#15803d" : "#b91c1c"};">${groupStatus ? "Aktif" : "Grup Nonaktif"}</td>
                 <td style="font-size:.85rem;">${created}</td><td>${actions}</td>`;
+            tr.querySelector(".btn-admin-toggle")?.addEventListener("click", async (event) => {
+                const makeAdmin = event.target.dataset.makeAdmin === "1";
+                const label = makeAdmin ? "menjadikan" : "menurunkan hak admin";
+                if (!confirm(`Yakin ${label} ${profile.name || profile.email}?`)) return;
+                event.target.disabled = true;
+                try {
+                    await setUserAdmin(profile.id, makeAdmin);
+                    cachedProfiles = [];
+                    await renderRegistrationGroups();
+                    await renderProfilesTable();
+                } catch (error) {
+                    alert(`Gagal: ${error.message}`);
+                    event.target.disabled = false;
+                }
+            });
             tr.querySelector(".profile-checkbox")?.addEventListener("change", (event) => {
                 if (event.target.checked) selectedProfileIds.add(profile.id);
                 else selectedProfileIds.delete(profile.id);

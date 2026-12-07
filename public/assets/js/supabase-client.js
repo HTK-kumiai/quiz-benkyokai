@@ -304,3 +304,13 @@ export async function moveProfilesToRegistrationGroup(userIds, groupId) {
     if (error) throw error;
     return data;
 }
+
+export async function setUserAdmin(userId, isAdmin) {
+    const client = assertSupabaseReady();
+    const { data, error } = await client.rpc("set_user_admin", {
+        p_user_id: userId,
+        p_is_admin: isAdmin,
+    });
+    if (error) throw error;
+    return data;
+}
