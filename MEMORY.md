@@ -1,6 +1,6 @@
 # Memory Proyek - Souzai Kako
 
-Tanggal catatan: 7 Oktober 2026
+Tanggal catatan: 7 Desember 2026
 
 ## Lokasi Repo
 
@@ -48,3 +48,11 @@ Repo aktif:
 #### Setiap 1 phase tercapai
 
 Tambahkan finish di samping pembagian phase. Contoh 育林 + 養豚 (finish). Kemudian, tambahkan selanjutnya di samping phase berikutnya, contoh とび + 型枠工事 (berikutnya)
+
+## Status 7 Desember 2026
+
+- 調味加工品製造 (Choumi Kako): 85 soal `shokyu` ditambahkan dari `soal-asli/` — 20 soal tahun 2020, 45 soal tahun 2025, 20 soal tahun 2026. Sumber masih di `soal-asli/` karena pemindahan berkas biner belum bisa dilakukan lewat jalur push yang tersedia; pindahkan manual ke `sudah-proses/` bila sempat. Kunci jawaban ditentukan dari isi pernyataan karena dokumen sumber tidak mencantumkan kunci.
+- Pembersihan data: 45 duplikat dalam set kategori+level+tahun yang sama dihapus (entri pertama dipertahankan, id tidak dinomori ulang); reading Shisetsu Engei yang kosong dilengkapi; 3 terjemahan Shisetsu Engei dilengkapi; reading yang mengandung angka digit ditulis cara bacanya; 22 soal Shisetsu Engei yang tahun sumbernya tidak diketahui diubah dari tahun placeholder 2000 menjadi `year: null`.
+- Total bank soal lokal: 1.512 soal dalam 24 kategori (12 kategori terisi, 12 masih kosong).
+- Validator diperketat: reading/terjemahan/penjelasan wajib non-kosong, reading tidak boleh mengandung digit, duplikat dalam set yang sama ditolak, year harus `null` atau 2010-2100.
+- Supabase: jalankan `sql/migration-year-nullable.sql` sekali di SQL Editor agar kolom `question_bank.year` menerima `null` sebelum sinkronisasi JSON ke Supabase.

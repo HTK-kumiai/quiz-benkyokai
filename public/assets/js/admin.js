@@ -460,7 +460,7 @@ function normalizeQuestions(loadedQuestions) {
     return loadedQuestions.map((q, idx) => ({
         id: q.id || idx + 1,
         level: q.level || "shokyu",
-        year: q.year ? Number(q.year) : 2024,
+        year: q.year ? Number(q.year) : null,
         question: q.question || "",
         reading: q.reading || "",
         translation: q.translation || q.explanation || "",
@@ -684,7 +684,7 @@ function renderTable() {
         tr.innerHTML = `
             <td class="td-id">#${q.id}</td>
             <td><div class="td-question">${escapeHtml(q.question)}</div>${q.image ? `<div class="table-img-badge"><img class="table-img-thumb" src="${escapeHtml(q.image)}" alt="thumb" onerror="this.style.display='none'" /> 🖼️ Gambar</div>` : ""}${q.reading ? `<div class="reading-subtext">${escapeHtml(q.reading)}</div>` : ""}${q.translation ? `<div class="explanation-subtext"><strong>Terjemahan:</strong> ${escapeHtml(q.translation)}</div>` : ""}${q.explanation ? `<div class="explanation-subtext"><strong>Alasan:</strong> ${escapeHtml(q.explanation)}</div>` : ""}</td>
-            <td>${q.level === "senmonkyu" ? '<span style="display:inline-block;padding:3px 8px;border-radius:6px;background:#fef3c7;color:#92400e;font-weight:700;font-size:0.78rem;margin-bottom:4px;">⭐ 専門級</span>' : '<span style="display:inline-block;padding:3px 8px;border-radius:6px;background:#e0e7ff;color:#3730a3;font-weight:700;font-size:0.78rem;margin-bottom:4px;">🔰 初級</span>'}<div style="margin-top:6px;"><span style="display:inline-block;padding:2px 8px;border-radius:6px;background:#f1f5f9;color:#475569;font-weight:600;font-size:0.78rem;">📅 ${q.year}</span></div></td>
+            <td>${q.level === "senmonkyu" ? '<span style="display:inline-block;padding:3px 8px;border-radius:6px;background:#fef3c7;color:#92400e;font-weight:700;font-size:0.78rem;margin-bottom:4px;">⭐ 専門級</span>' : '<span style="display:inline-block;padding:3px 8px;border-radius:6px;background:#e0e7ff;color:#3730a3;font-weight:700;font-size:0.78rem;margin-bottom:4px;">🔰 初級</span>'}<div style="margin-top:6px;"><span style="display:inline-block;padding:2px 8px;border-radius:6px;background:#f1f5f9;color:#475569;font-weight:600;font-size:0.78rem;">📅 ${q.year || "Tahun ?"}</span></div></td>
             <td>${isTrue ? '<span class="badge-answer true">○ BENAR</span>' : '<span class="badge-answer false">✕ SALAH</span>'}</td>
             <td><div class="table-actions"><button class="btn-icon edit" onclick="openEditModal(${q.id})" title="Ubah Soal">✏️ Edit</button><button class="btn-icon delete" onclick="deleteQuestion(${q.id})" title="Hapus Soal">🗑️ Hapus</button></div></td>`;
         tbody.appendChild(tr);
@@ -744,7 +744,7 @@ function openEditModal(id) {
     document.getElementById("modal-title").textContent = "Ubah Soal #" + q.id;
     document.getElementById("form-id").value = q.id;
     document.getElementById("form-level").value = q.level || "shokyu";
-    document.getElementById("form-year").value = q.year || 2024;
+    document.getElementById("form-year").value = q.year || "";
     document.getElementById("form-question").value = q.question || "";
     document.getElementById("form-reading").value = q.reading || "";
     document.getElementById("form-translation").value = q.translation || "";
@@ -764,7 +764,7 @@ function handleFormSubmit(e) {
     e.preventDefault();
     const id = parseInt(document.getElementById("form-id").value, 10);
     const levelVal = document.getElementById("form-level").value;
-    const yearVal = parseInt(document.getElementById("form-year").value, 10) || 2024;
+    const yearVal = parseInt(document.getElementById("form-year").value, 10) || null;
     const questionText = document.getElementById("form-question").value.trim();
     const readingText = document.getElementById("form-reading").value.trim();
     const translationText = document.getElementById("form-translation").value.trim();
@@ -842,7 +842,7 @@ function importQuestionsJSON(event) {
                 questions = importedData.map((q, idx) => ({
                     id: q.id || idx + 1,
                     level: q.level || "shokyu",
-                    year: q.year ? Number(q.year) : 2024,
+                    year: q.year ? Number(q.year) : null,
                     question: q.question || "",
                     reading: q.reading || "",
                     translation: q.translation || q.explanation || "",

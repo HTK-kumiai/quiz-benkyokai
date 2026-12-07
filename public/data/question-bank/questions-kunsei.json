@@ -341,17 +341,6 @@
     "explanation": "Produk hasil laut harus memenuhi keamanan pangan selain memiliki rasa yang baik. Pengendalian bahaya biologis, kimia, dan fisik wajib dilakukan karena produk yang lezat tetap berbahaya jika mengandung patogen, racun, atau benda asing."
   },
   {
-    "id": 32,
-    "level": "senmonkyu",
-    "year": 2025,
-    "question": "従業員が、外から食中毒細菌や異物を持ち込むことがある。",
-    "reading": "Juugyouin ga, soto kara shokuchuudoku saikin ya ibutsu wo mochikomu koto ga aru.",
-    "translation": "Karyawan dapat membawa bakteri penyebab keracunan makanan atau benda asing dari luar.",
-    "image": "",
-    "answer": "○",
-    "explanation": "Bakteri dari tangan atau pakaian dan benda asing seperti rambut dapat terbawa karyawan dari luar ke area produksi. Prosedur kebersihan personal dan pemeriksaan sebelum masuk diperlukan untuk memutus jalur kontaminasi tersebut."
-  },
-  {
     "id": 33,
     "level": "senmonkyu",
     "year": 2025,
@@ -361,28 +350,6 @@
     "image": "",
     "answer": "×",
     "explanation": "Tangan harus dicuci sebelum memakai sarung tangan karena sarung tangan hanya menjadi penghalang tambahan, bukan pengganti kebersihan tangan. Jika tangan kotor saat sarung tangan dipasang, bagian luar sarung tangan dapat ikut terkontaminasi."
-  },
-  {
-    "id": 34,
-    "level": "senmonkyu",
-    "year": 2025,
-    "question": "毎日使う機械や器具は、洗わなくて良い。",
-    "reading": "Mainichi tsukau kikai ya kigu wa, arawanakute yoi.",
-    "translation": "Mesin dan peralatan yang digunakan setiap hari tidak perlu dicuci.",
-    "image": "",
-    "answer": "×",
-    "explanation": "Pemakaian setiap hari justru membuat sisa bahan dan mikroba dapat menumpuk pada mesin serta peralatan. Karena itu alat harus dicuci dan disanitasi sesuai jadwal agar tidak menjadi sumber kontaminasi silang."
-  },
-  {
-    "id": 35,
-    "level": "senmonkyu",
-    "year": 2025,
-    "question": "水産加工場を衛生的に管理して、製品への二次汚染を防ぐことが大切である。",
-    "reading": "Suisan kakouba wo eiseiteki ni kanri shite, seihin e no niji osen wo fusegu koto ga taisetsu de aru.",
-    "translation": "Penting untuk mengelola pabrik pengolahan hasil laut secara higienis dan mencegah kontaminasi sekunder pada produk.",
-    "image": "",
-    "answer": "○",
-    "explanation": "Kebersihan fasilitas, peralatan, pekerja, air, dan alur produksi mencegah bahaya masuk kembali ke produk setelah proses pengolahan. Inilah sebabnya pengelolaan higienis penting untuk mencegah kontaminasi sekunder."
   },
   {
     "id": 36,

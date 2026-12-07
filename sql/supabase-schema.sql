@@ -82,7 +82,7 @@ create table if not exists public.question_bank (
   id integer not null,
   category_id text not null,
   level text not null check (level in ('shokyu', 'senmonkyu')),
-  year integer not null check (year between 2000 and 2100),
+  year integer check (year is null or year between 2010 and 2100),
   question text not null,
   reading text not null default '',
   translation text not null default '',

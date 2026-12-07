@@ -42,6 +42,7 @@ function validateQuestionFile(filePath) {
   }
 
   const seenIds = new Set();
+  const seenQuestions = new Map();
   data.forEach((item, index) => {
     const label = `item #${index + 1}`;
     if (typeof item !== "object" || item === null || Array.isArray(item)) {
@@ -67,32 +68,43 @@ function validateQuestionFile(filePath) {
       errors.push(`${label}: level harus shokyu atau senmonkyu`);
     }
 
-    if (!Number.isInteger(item.year) || item.year < 2000 || item.year > 2100) {
-      errors.push(`${label}: year harus integer 2000-2100`);
+    if (item.year !== null && (!Number.isInteger(item.year) || item.year < 2010 || item.year > 2100)) {
+      errors.push(`${label}: year harus null (tidak diketahui) atau integer 2010-2100`);
     }
 
     if (typeof item.question !== "string" || item.question.trim() === "") {
       errors.push(`${label}: question wajib string non-kosong`);
     }
 
-    if (typeof item.reading !== "string") {
-      errors.push(`${label}: reading harus string`);
+    if (typeof item.reading !== "string" || item.reading.trim() === "") {
+      errors.push(`${label}: reading wajib string non-kosong`);
+    } else if (/[0-9０-９]/.test(item.reading)) {
+      errors.push(`${label}: reading tidak boleh mengandung angka digit, tulis cara bacanya`);
     }
 
-    if (typeof item.translation !== "string") {
-      errors.push(`${label}: translation harus string`);
+    if (typeof item.translation !== "string" || item.translation.trim() === "") {
+      errors.push(`${label}: translation wajib string non-kosong`);
     }
 
     if (typeof item.image !== "string") {
       errors.push(`${label}: image harus string`);
     }
 
+    if (typeof item.question === "string" && item.question.trim() !== "") {
+      const dupKey = [item.level, item.year, item.question.replace(/\s+/g, "")].join("|");
+      if (seenQuestions.has(dupKey)) {
+        errors.push(`${label}: duplikat soal dalam set level+tahun yang sama dengan item #${seenQuestions.get(dupKey)}`);
+      } else {
+        seenQuestions.set(dupKey, index + 1);
+      }
+    }
+
     if (!allowedAnswers.has(item.answer)) {
       errors.push(`${label}: answer harus ○ atau ×`);
     }
 
-    if (typeof item.explanation !== "string") {
-      errors.push(`${label}: explanation harus string`);
+    if (typeof item.explanation !== "string" || item.explanation.trim() === "") {
+      errors.push(`${label}: explanation wajib string non-kosong`);
     }
   });
 
