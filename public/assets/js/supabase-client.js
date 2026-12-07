@@ -145,59 +145,16 @@ export async function insertScore(record) {
 
 export async function fetchQuestionBank(categoryId) {
     const client = assertSupabaseReady();
-    const { data, error } = await client
-        .from("question_bank")
-        .select("id, level, year, question, reading, translation, image, answer, explanation")
-        .eq("category_id", categoryId)
-        .order("id", { ascending: true });
-    if (error) throw error;
-    return data || [];
-}
-
-export async function replaceQuestionBank(categoryId, questions) {
-    const client = assertSupabaseReady();
-    const rows = questions.map((question) => ({
-        id: Number(question.id),
-        category_id: categoryId,
-        level: question.level,
-        year: Number(question.year),
-        question: question.question || "",
-        reading: question.reading || "",
-        translation: question.translation || "",
-        image: question.image || "",
-        answer: question.answer,
-        explanation: question.explanation || "",
-        updated_at: new Date().toISOString(),
-    }));
-
-    if (rows.length > 0) {
-        const { error } = await client
-            .from("question_bank")
-            .upsert(rows, { onConflict: "category_id,id" });
-        if (error) throw error;
-    }
-
-    const { data: existingRows, error: existingError } = await client
-        .from("question_bank")
-        .select("id")
-        .eq("category_id", categoryId);
-    if (existingError) throw existingError;
-
-    const keepIds = new Set(rows.map((row) => row.id));
-    const idsToDelete = (existingRows || [])
-        .map((row) => row.id)
-        .filter((id) => !keepIds.has(id));
-
-    if (idsToDelete.length > 0) {
-        const { error } = await client
-            .from("question_bank")
-            .delete()
-            .eq("category_id", categoryId)
-            .in("id", idsToDelete);
-        if (error) throw error;
-    }
-
-    return rows.length;
+    const { data: sessionData } = await client.auth.getSession();
+    const token = sessionData?.session?.access_token;
+    if (!token) throw new Error("Login diperlukan untuk memuat soal.");
+    const response = await fetch(`/api/questions/${encodeURIComponent(categoryId)}`, {
+        headers: { Authorization: `Bearer ${token}` },
+        cache: "no-store",
+    });
+    if (!response.ok) throw new Error(`Gagal memuat soal: HTTP ${response.status}`);
+    const data = await response.json();
+    return Array.isArray(data) ? data : [];
 }
 
 export async function fetchOwnScores(userId) {

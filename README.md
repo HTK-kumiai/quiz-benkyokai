@@ -1,12 +1,14 @@
 # Souzai Kako
 
-Mode utama proyek ini sekarang adalah frontend statis di Cloudflare Pages dengan autentikasi dan penyimpanan skor memakai Supabase.
+Mode utama proyek ini sekarang adalah frontend statis di Cloudflare Workers (static assets + API soal berlogin) dengan autentikasi dan penyimpanan skor memakai Supabase.
 
 ## Struktur Folder
 
 - `public/` — file frontend yang disajikan ke browser
 - `public/assets/` — CSS, JavaScript, dan gambar
-- `public/data/question-bank/` — bank soal JSON yang diakses frontend
+- `public/data/question-bank/categories.json` — manifest kategori (judul saja, tanpa soal)
+- `data/question-bank/` — bank soal JSON, di luar `public/` agar tidak bisa diunduh tanpa login
+- `worker/` — API `/api/questions/<kategori>` yang memeriksa login Supabase sebelum menyajikan soal
 - `data/` — data lokal untuk mode server/dev lama
 - `server/` — server Node.js lokal untuk testing tanpa Cloudflare Pages
 - `scripts/` — utilitas konversi dan builder soal
@@ -20,13 +22,13 @@ Mode utama proyek ini sekarang adalah frontend statis di Cloudflare Pages dengan
 
 ### Produksi
 
-- host `public/` di Cloudflare Pages
-- pakai Supabase untuk login dan skor
+- deploy sebagai Cloudflare Worker: `public/` sebagai static assets, `worker/index.js` sebagai API soal
+- pakai Supabase untuk login, profil, dan skor (bank soal tidak lagi di Supabase)
 
-Pengaturan Cloudflare Pages:
+Pengaturan Cloudflare Workers Builds:
 
 - Build command: `bash scripts/cloudflare-build.sh`
-- Output directory: `public`
+- Deploy command: `npx wrangler versions upload`
 - Root directory: root repository
 
 Panduan:

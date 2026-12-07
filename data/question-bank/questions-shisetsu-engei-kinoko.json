@@ -242,17 +242,6 @@
     "explanation": "Jepang mengalami empat musim: haru (semi), natsu (panas), aki (gugur), dan fuyu (dingin/salju)."
   },
   {
-    "id": 23,
-    "level": "shokyu",
-    "year": 2018,
-    "question": "にほん　の　いなさく　は　なえ　を　そだて、たうえ　を　する　のが　おおい　です。",
-    "reading": "Nihon no inasaku wa nae wo sodate, taue wo suru no ga ooi desu.",
-    "translation": "Budidaya beras di Jepang kebanyakan ditumbuhkan tunasnya kemudian ditanam.",
-    "image": "",
-    "answer": "○",
-    "explanation": "Padi dibesarkan lebih dahulu sebagai bibit di persemaian, kemudian bibit dipindahkan ke sawah melalui taue."
-  },
-  {
     "id": 24,
     "level": "shokyu",
     "year": 2018,
@@ -262,17 +251,6 @@
     "image": "",
     "answer": "○",
     "explanation": "Akar menyerap air dan unsur hara dari media tanah, lalu air dan hara tersebut digunakan untuk pertumbuhan tanaman."
-  },
-  {
-    "id": 25,
-    "level": "shokyu",
-    "year": 2018,
-    "question": "ついひ　は　さくもつ　を　うえる　まえに　あたえる　ひりょう　です。",
-    "reading": "Tsuihi wa sakumotsu wo ueru mae ni ataeru hiryou desu.",
-    "translation": "Tsuihi adalah pupuk yang diberikan sebelum menanam.",
-    "image": "",
-    "answer": "×",
-    "explanation": "Tsuihi diberikan sebagai pupuk susulan selama pertumbuhan tanaman; pupuk yang diberikan sebelum tanam adalah pupuk dasar atau motogoe."
   },
   {
     "id": 26,
@@ -319,17 +297,6 @@
     "explanation": "Angin kencang menyebabkan semprotan pestisida hanyut dan tidak merata. Karena itu penyemprotan dilakukan pada kondisi angin yang sesuai, bukan saat kencang."
   },
   {
-    "id": 30,
-    "level": "shokyu",
-    "year": 2018,
-    "question": "きかい　に　ねんりょう　を　いれる　とき　は　ちかくにひ　の　ない　こと　を　たしかめます。",
-    "reading": "Kikai ni nenryou wo ireru toki wa chikaku ni hi no nai koto wo tashikamemasu.",
-    "translation": "Pastikan tidak ada api di sekitar ketika mengisi bahan bakar mesin.",
-    "image": "",
-    "answer": "○",
-    "explanation": "Api dapat menyulut uap bahan bakar, sehingga area sekitar harus bebas dari api dan sumber panas selama pengisian."
-  },
-  {
     "id": 31,
     "level": "shokyu",
     "year": 2018,
@@ -350,17 +317,6 @@
     "image": "",
     "answer": "○",
     "explanation": "Genboku saibai adalah metode menumbuhkan jamur pada kayu gelondongan yang telah diinokulasi, sehingga merupakan salah satu metode budidaya jamur."
-  },
-  {
-    "id": 33,
-    "level": "shokyu",
-    "year": 2018,
-    "question": "きんし　を　ばいち　ぜんたい　に　ひろげる　こと　をばいよう　と　いいます。",
-    "reading": "Kinshi wo baichi zentai ni hirogeru koto wo baiyou to iimasu.",
-    "translation": "Menyebarkan kinshi ke seluruh media tanam disebut baiyou.",
-    "image": "",
-    "answer": "○",
-    "explanation": "Baiyou merujuk pada kolonisasi media oleh kinshi sampai miselium menyebar ke seluruh bagian media."
   },
   {
     "id": 34,
@@ -427,17 +383,6 @@
     "image": "",
     "answer": "○",
     "explanation": "Kouun berarti mengolah atau membajak tanah. Walaupun budidaya dilakukan di fasilitas, bagian yang menggunakan media tanah tetap dapat memerlukan pengolahan tersebut."
-  },
-  {
-    "id": 40,
-    "level": "shokyu",
-    "year": 2018,
-    "question": "さっきんざい　は　がいちゅう　の　ぼうじょ　に　つかいます。",
-    "reading": "Sakkinzai wa gaichuu no boujo ni tsukaimasu.",
-    "translation": "Sakkinzai digunakan untuk membasmi hama.",
-    "image": "",
-    "answer": "×",
-    "explanation": "Sakkinzai digunakan untuk menekan bakteri atau mikroorganisme penyebab penyakit; hama serangga ditangani dengan insektisida."
   },
   {
     "id": 41,

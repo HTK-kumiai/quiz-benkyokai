@@ -5,7 +5,7 @@ set -euo pipefail
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 PROJECT_ROOT="$(cd "$SCRIPT_DIR/.." && pwd)"
 MANIFEST_PATH="$PROJECT_ROOT/public/data/question-bank/categories.json"
-QUESTION_BANK_DIR="$PROJECT_ROOT/public/data/question-bank"
+QUESTION_BANK_DIR="$PROJECT_ROOT/data/question-bank"
 
 usage() {
   cat <<'EOF'
@@ -16,8 +16,8 @@ Contoh:
   ./scripts/add-category.sh nougyou "農業" "Nougyou (Pertanian)" "Latihan dasar bidang pertanian." "🚜"
 
 Hasil:
-  - Menambah kategori ke public/data/question-bank/categories.json
-  - Membuat file soal baru public/data/question-bank/questions-<category-id>.json
+  - Menambah kategori ke data/question-bank/categories.json
+  - Membuat file soal baru data/question-bank/questions-<category-id>.json
 EOF
 }
 

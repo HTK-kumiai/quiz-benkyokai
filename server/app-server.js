@@ -6,6 +6,7 @@ const path = require('path');
 const PORT = Number(process.env.PORT || 3000);
 const HOST = process.env.HOST || '0.0.0.0';
 const PUBLIC_DIR = path.resolve(__dirname, '..', 'public');
+const QUESTION_BANK_DIR = path.resolve(__dirname, '..', 'data', 'question-bank');
 
 const server = http.createServer((req, res) => {
     res.setHeader('X-Content-Type-Options', 'nosniff');
@@ -20,6 +21,23 @@ const server = http.createServer((req, res) => {
     } catch {
         res.writeHead(400);
         return res.end('Bad Request');
+    }
+    // API soal lokal: hanya dari loopback, tanpa login (produksi memakai Worker berlogin).
+    const apiMatch = requestPath.match(/^\/api\/questions\/([a-z0-9-]+)$/);
+    if (apiMatch) {
+        const remote = req.socket.remoteAddress || '';
+        if (!['127.0.0.1', '::1', '::ffff:127.0.0.1'].includes(remote)) {
+            res.writeHead(403, { 'Content-Type': 'application/json' });
+            return res.end(JSON.stringify({ error: 'Login diperlukan' }));
+        }
+        const manifest = JSON.parse(fs.readFileSync(path.join(PUBLIC_DIR, 'data', 'question-bank', 'categories.json'), 'utf8'));
+        const category = manifest.find((c) => c.id === apiMatch[1]);
+        if (!category) {
+            res.writeHead(404, { 'Content-Type': 'application/json' });
+            return res.end(JSON.stringify({ error: 'Kategori tidak ditemukan' }));
+        }
+        res.writeHead(200, { 'Content-Type': 'application/json', 'Cache-Control': 'private, no-store' });
+        return res.end(fs.readFileSync(path.join(QUESTION_BANK_DIR, category.filename)));
     }
     if (requestPath === '/') requestPath = '/index.html';
     if (requestPath === '/index') requestPath = '/index.html';
