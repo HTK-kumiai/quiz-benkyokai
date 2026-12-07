@@ -492,7 +492,7 @@
     "image": "",
     "answer": "×",
     "translation": "Efek cairan disinfektan menguat seiring berjalannya waktu.",
-    "explanation": "Jawaban diinferensikan berdasarkan fakta dan prosedur dasar pemeliharaan babi."
+    "explanation": "Efek cairan disinfektan tidak menguat seiring berjalannya waktu; setelah dibuat, kekuatannya justru menurun, jadi cairan harus dibuat baru dan dipakai sesuai konsentrasi serta waktu kontak yang ditentukan."
   },
   {
     "id": 46,
@@ -536,7 +536,7 @@
     "image": "",
     "answer": "○",
     "translation": "Babi benih adalah babi untuk berkembang biak.",
-    "explanation": "Jawaban diinferensikan berdasarkan fakta dan prosedur dasar pemeliharaan babi."
+    "explanation": "Tanebuta adalah babi pembibit yang dipakai untuk perkembangbiakan."
   },
   {
     "id": 50,
@@ -554,11 +554,11 @@
     "level": "shokyu",
     "year": 2019,
     "question": "ぶた は 50キログラム から 60キログラム に そだて しゅっか します",
-    "reading": "buta  ha 50 kiroguramu  kara 60 kiroguramu  ni  sodate  shukka  shimasu",
+    "reading": "buta wa gojuu kiroguramu kara rokujuu kiroguramu ni sodate shukka shimasu",
     "image": "",
     "answer": "×",
     "translation": "Babi dijual setelah dibesarkan hingga mencapai berat 50~60 kg.",
-    "explanation": "Jawaban diinferensikan berdasarkan fakta dan prosedur dasar pemeliharaan babi."
+    "explanation": "Babi potong umumnya dikirim setelah dibesarkan sampai sekitar 110 kg. Berat 50-60 kg masih masa pertumbuhan dan penggemukan, belum berat kirim."
   },
   {
     "id": 52,
@@ -774,11 +774,11 @@
     "level": "shokyu",
     "year": 2020,
     "question": "ぶた は 50キログラム から 60キログラム に そだて しゅっか します",
-    "reading": "buta  ha 50 kiroguramu  kara 60 kiroguramu  ni  sodate  shukka  shimasu",
+    "reading": "buta wa gojuu kiroguramu kara rokujuu kiroguramu ni sodate shukka shimasu",
     "image": "",
-    "answer": "○",
+    "answer": "×",
     "translation": "Babi dijual setelah dibesarkan hingga mencapai 50~60 kg.",
-    "explanation": "Jawaban diinferensikan berdasarkan fakta dan prosedur dasar pemeliharaan babi."
+    "explanation": "Babi potong umumnya dikirim setelah dibesarkan sampai sekitar 110 kg. Berat 50-60 kg masih masa pertumbuhan dan penggemukan, belum berat kirim."
   },
   {
     "id": 72,
@@ -820,9 +820,9 @@
     "question": "たねぶた は はんしょく に つかう ぶた です",
     "reading": "tanebuta  ha  hanshoku  ni  tsukau  buta  desu",
     "image": "",
-    "answer": "×",
+    "answer": "○",
     "translation": "Babi benih digunakan untuk berkembang biak.",
-    "explanation": "Jawaban diinferensikan berdasarkan fakta dan prosedur dasar pemeliharaan babi."
+    "explanation": "Tanebuta adalah babi pembibit yang dipakai untuk perkembangbiakan."
   },
   {
     "id": 76,
@@ -853,9 +853,9 @@
     "question": "しょうどくえき は じかん が たつと こうか が あがります",
     "reading": "shoudokueki  ha  jikan  ga  tatsuto  kouka  ga  agarimasu",
     "image": "",
-    "answer": "○",
+    "answer": "×",
     "translation": "Cairan disinfektan semakin bekerja seiring berjalannya waktu.",
-    "explanation": "Jawaban diinferensikan berdasarkan fakta dan prosedur dasar pemeliharaan babi."
+    "explanation": "Efek cairan disinfektan tidak menguat seiring berjalannya waktu; setelah dibuat, kekuatannya justru menurun, jadi cairan harus dibuat baru dan dipakai sesuai konsentrasi serta waktu kontak yang ditentukan."
   },
   {
     "id": 79,

@@ -5607,7 +5607,7 @@
     "translation": "Sebelum menggerakkan mesin, bucket dan lainnya dicek terlebih dahulu.",
     "image": "",
     "answer": "×",
-    "explanation": "Pernyataan ini salah karena menyatakan bahwa sebelum menggerakkan mesin, bucket dan lainnya dicek terlebih dahulu. Koreksinya, prosedur yang benar harus dilakukan untuk mencegah kecelakaan dan melindungi pekerja."
+    "explanation": "Gerakan bucket dan bagian lain baru bisa dicek setelah mesin dinyalakan, bukan sebelum mesin digerakkan. Sebelum menyalakan mesin, yang dicek adalah kondisi sekitar dan keadaan alat."
   },
   {
     "id": 511,
@@ -6003,7 +6003,7 @@
     "translation": "Mengecek pergerakan peralatan kerja sebelum menyalakan mesin.",
     "image": "",
     "answer": "×",
-    "explanation": "Pernyataan ini salah karena menyatakan bahwa mengecek pergerakan peralatan kerja sebelum menyalakan mesin. Koreksinya, prosedur yang benar harus dilakukan untuk mencegah kecelakaan dan melindungi pekerja."
+    "explanation": "Gerakan peralatan kerja baru bisa dicek setelah mesin dinyalakan, bukan sebelum mesin distarter. Sebelum menyalakan mesin, yang dicek adalah kondisi sekitar dan keadaan alat."
   },
   {
     "id": 547,
@@ -6882,8 +6882,8 @@
     "reading": "sagyou souchi no ugoki wo enjin shidou mae ni tenken shimashita.",
     "translation": "Saya memeriksa gerakan peralatan kerja sebelum menyalakan mesin.",
     "image": "",
-    "answer": "○",
-    "explanation": "Pernyataan ini benar karena menjelaskan bahwa saya memeriksa gerakan peralatan kerja sebelum menyalakan mesin. Hal tersebut merupakan langkah atau ketentuan keselamatan yang mencegah kecelakaan dalam pekerjaan konstruksi."
+    "answer": "×",
+    "explanation": "Gerakan peralatan kerja baru bisa dicek setelah mesin dinyalakan, bukan sebelum mesin distarter. Sebelum menyalakan mesin, yang dicek adalah kondisi sekitar dan keadaan alat."
   },
   {
     "id": 627,
@@ -7366,8 +7366,8 @@
     "reading": "baketto nado no ugoki ha enjin wo ugokasu mae ni kakunin shimasu.",
     "translation": "Periksa gerakan bucket dan bagian lain sebelum menyalakan mesin.",
     "image": "",
-    "answer": "○",
-    "explanation": "Pernyataan ini benar karena menjelaskan bahwa periksa gerakan bucket dan bagian lain sebelum menyalakan mesin. Hal tersebut merupakan langkah atau ketentuan keselamatan yang mencegah kecelakaan dalam pekerjaan konstruksi."
+    "answer": "×",
+    "explanation": "Gerakan bucket dan bagian lain baru bisa dicek setelah mesin dinyalakan, bukan sebelum mesin digerakkan. Sebelum menyalakan mesin, yang dicek adalah kondisi sekitar dan keadaan alat."
   },
   {
     "id": 671,

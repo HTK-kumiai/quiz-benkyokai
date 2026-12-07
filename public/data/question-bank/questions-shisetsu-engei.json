@@ -433,10 +433,10 @@
     "level": "shokyu",
     "year": 2018,
     "question": "ついひ　は　さくもつ　を　うえる　まえに　あたえる　ひりょう　です。",
-    "reading": "",
+    "reading": "Tsuihi wa sakumotsu wo ueru mae ni ataeru hiryou desu.",
     "translation": "Tsuihi adalah pupuk yang diberikan sebelum menanam.",
     "image": "",
-    "answer": "○",
+    "answer": "×",
     "explanation": "Tsuihi adalah pupuk susulan yang diberikan setelah tanaman tumbuh, bukan pupuk sebelum tanam."
   },
   {
@@ -1082,11 +1082,11 @@
     "level": "shokyu",
     "year": 2023,
     "question": "せいし　は　よぶん　な　はな　を　とる　こと　です。",
-    "reading": "",
+    "reading": "Seishi wa yobun na hana wo toru koto desu.",
     "translation": "Seishi adalah pemangkasan bunga yang tidak perlu.",
     "image": "",
-    "answer": "○",
-    "explanation": "Seishi adalah membuang bunga yang tidak diperlukan agar nutrisi tanaman terarah pada bunga atau buah yang dipelihara."
+    "answer": "×",
+    "explanation": "Seishi berarti membuang tunas atau cabang yang tidak diperlukan, bukan memotong bunga berlebih; pembuangan bunga berlebih adalah pekerjaan pengaturan bunga."
   },
   {
     "id": 100,
