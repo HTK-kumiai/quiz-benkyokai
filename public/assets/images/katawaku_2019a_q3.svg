@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="300" viewBox="0 0 480 300">
+  <rect width="480" height="300" fill="#f4f4f2"/>
+  <!-- pegangan melintang -->
+  <rect x="70" y="52" width="340" height="26" rx="13" fill="#3f4750"/>
+  <circle cx="83" cy="65" r="17" fill="#2c3138"/>
+  <circle cx="397" cy="65" r="17" fill="#2c3138"/>
+  <!-- batang tengah -->
+  <rect x="228" y="65" width="24" height="120" fill="#59626d"/>
+  <!-- soket pemutar form tie -->
+  <path d="M205 185 h70 l-8 72 a10 10 0 0 1 -10 8 h-34 a10 10 0 0 1 -10 -8 z" fill="#3f4750"/>
+  <rect x="205" y="185" width="70" height="14" fill="#2c3138"/>
+  <rect x="228" y="205" width="24" height="52" rx="4" fill="#f4f4f2"/>
+  <!-- ulir di dalam soket -->
+  <path d="M230 216 l20 8 M230 230 l20 8 M230 244 l20 8" stroke="#8a939e" stroke-width="4" stroke-linecap="round"/>
+</svg>
