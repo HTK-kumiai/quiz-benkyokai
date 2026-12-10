@@ -2652,6 +2652,51 @@ main {
     margin-bottom: 14px;
 }
 
+/* Pilihan level/tahun: netral sebelum diarahkan, hijau saat hover/fokus. */
+#screen-config .level-option {
+    appearance: none;
+    background: #fff;
+    box-shadow: none;
+    color: #000;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    font: inherit;
+    text-align: left;
+    transition: background 0.15s ease, box-shadow 0.15s ease, transform 0.15s ease;
+    width: 100%;
+}
+
+#screen-config .level-option:hover,
+#screen-config .level-option:focus-visible,
+#screen-config .level-option:active {
+    background: var(--block-lime);
+    box-shadow: 6px 6px 0 #000;
+    outline: none;
+    transform: translate(-2px, -2px);
+}
+
+#screen-config .level-badge,
+#screen-config .level-desc {
+    display: block;
+}
+
+#screen-config .level-action {
+    font-size: 0.9rem;
+    font-weight: 700;
+    margin-top: auto;
+    opacity: 0.62;
+    padding-top: 22px;
+    transition: opacity 0.15s ease, transform 0.15s ease;
+}
+
+#screen-config .level-option:hover .level-action,
+#screen-config .level-option:focus-visible .level-action,
+#screen-config .level-option:active .level-action {
+    opacity: 1;
+    transform: translateX(3px);
+}
+
 #screen-config .btn-config-next {
     background: #000;
     border: 1px solid #000;
@@ -2690,16 +2735,13 @@ main {
     width: 100%;
 }
 
-#screen-config .year-option:hover {
-    background: var(--surface-soft);
+#screen-config .year-option:hover,
+#screen-config .year-option:focus-visible,
+#screen-config .year-option:active {
+    background: var(--block-lime);
     border-color: #000;
+    outline: none;
     transform: translateX(3px);
-}
-
-#screen-config .year-option.selected {
-    background: #e8f2ff;
-    border: 2px solid #2563eb;
-    padding: 11px 15px;
 }
 
 #screen-config .year-option-mark {
@@ -2714,7 +2756,7 @@ main {
     width: 36px;
 }
 
-#screen-config .year-option span:last-child {
+#screen-config .year-option-text {
     display: flex;
     flex-direction: column;
     gap: 2px;
@@ -2723,6 +2765,20 @@ main {
 #screen-config .year-option strong {
     font-size: 1rem;
     font-weight: 700;
+}
+
+#screen-config .year-option-action {
+    font-size: 0.9rem;
+    font-weight: 700;
+    margin-left: auto;
+    opacity: 0.62;
+    white-space: nowrap;
+}
+
+#screen-config .year-option:hover .year-option-action,
+#screen-config .year-option:focus-visible .year-option-action,
+#screen-config .year-option:active .year-option-action {
+    opacity: 1;
 }
 
 #screen-config .year-option small {
