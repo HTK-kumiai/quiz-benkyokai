@@ -2791,18 +2791,165 @@ main {
     margin-top: 20px;
 }
 
-/* Pilihan ganda (senmonkyu) */
-#mc-container {
+/* Pilihan ganda (senmonkyu): panel isi soal di bawah terjemahan. */
+#screen-quiz .answer-panel {
+    background: linear-gradient(135deg, #ffffff 0%, #f6f3ff 100%);
+    border-color: #d9d2ff;
+    box-shadow: 6px 6px 0 rgba(167, 139, 250, 0.28);
+}
+
+#screen-quiz .answer-panel-header {
+    align-items: center;
+    display: flex;
+    gap: 16px;
+    justify-content: space-between;
+    margin-bottom: 14px;
+}
+
+#screen-quiz .answer-panel-header .quiz-panel-label {
+    margin-bottom: 0;
+}
+
+#screen-quiz .answer-panel-hint {
+    color: #000;
+    font-size: 0.82rem;
+    font-weight: 600;
+    opacity: 0.58;
+    white-space: nowrap;
+}
+
+#screen-quiz .mc-list {
+    display: grid;
+    gap: 12px;
     grid-template-columns: 1fr;
 }
-.mc-btn {
+
+#screen-quiz .mc-btn {
+    align-items: center;
+    background: rgba(255, 255, 255, 0.92);
+    border: 1px solid #d8d8d8;
+    border-radius: 16px;
+    box-shadow: 0 2px 10px rgba(15, 23, 42, 0.05);
+    color: #000;
+    cursor: pointer;
+    display: flex;
+    font: inherit;
+    gap: 14px;
     justify-content: flex-start;
+    min-height: 72px;
+    padding: 15px 18px;
+    position: relative;
     text-align: left;
-    font-size: 1.05rem;
+    transition: background 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease, transform 0.15s ease;
+    width: 100%;
 }
-.mc-btn .mc-text small {
+
+#screen-quiz .mc-btn::after {
+    content: "→";
+    font-size: 1.15rem;
+    font-weight: 700;
+    margin-left: auto;
+    opacity: 0;
+    transform: translateX(-4px);
+    transition: opacity 0.15s ease, transform 0.15s ease;
+}
+
+#screen-quiz .mc-btn:hover:not(:disabled),
+#screen-quiz .mc-btn:focus-visible:not(:disabled) {
+    background: var(--block-lime);
+    border-color: #000;
+    box-shadow: 5px 5px 0 #000;
+    outline: none;
+    transform: translate(-2px, -2px);
+}
+
+#screen-quiz .mc-btn:hover:not(:disabled)::after,
+#screen-quiz .mc-btn:focus-visible:not(:disabled)::after {
+    opacity: 0.62;
+    transform: translateX(0);
+}
+
+#screen-quiz .mc-btn:active:not(:disabled) {
+    box-shadow: 2px 2px 0 #000;
+    transform: translate(0, 0);
+}
+
+#screen-quiz .mc-btn .symbol {
+    align-items: center;
+    background: #f1ecff;
+    border: 1px solid #d9d2ff;
+    border-radius: 50%;
+    display: inline-flex;
+    flex: 0 0 42px;
+    font-size: 1.35rem;
+    height: 42px;
+    justify-content: center;
+    line-height: 1;
+    transition: background 0.15s ease, border-color 0.15s ease;
+    width: 42px;
+}
+
+#screen-quiz .mc-btn:hover:not(:disabled) .symbol,
+#screen-quiz .mc-btn:focus-visible:not(:disabled) .symbol {
+    background: #fff;
+    border-color: #000;
+}
+
+#screen-quiz .mc-btn .mc-text {
+    font-size: 1.06rem;
+    font-weight: 650;
+    line-height: 1.45;
+}
+
+#screen-quiz .mc-btn .mc-text small {
     display: block;
-    font-size: 0.85rem;
+    font-size: 0.86rem;
     font-weight: 500;
-    opacity: 0.75;
+    line-height: 1.45;
+    margin-top: 3px;
+    opacity: 0.68;
+}
+
+#screen-quiz .mc-btn:disabled {
+    cursor: default;
+}
+
+#screen-quiz .mc-btn.correct,
+#screen-quiz .mc-btn.wrong,
+#screen-quiz .mc-btn.reveal-correct {
+    box-shadow: 5px 5px 0 #000;
+    opacity: 1;
+}
+
+#screen-quiz .mc-btn.correct .symbol,
+#screen-quiz .mc-btn.wrong .symbol,
+#screen-quiz .mc-btn.reveal-correct .symbol {
+    background: rgba(255, 255, 255, 0.72);
+    border-color: rgba(0, 0, 0, 0.55);
+}
+
+/* Saat pilihan ganda, dock fixed hanya berisi Mundur/Maju. */
+#screen-quiz .quiz-controls-dock.mc-mode {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+@media (max-width: 640px) {
+    #screen-quiz .answer-panel-header {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 4px;
+    }
+
+    #screen-quiz .mc-btn {
+        border-radius: 14px;
+        gap: 11px;
+        min-height: 66px;
+        padding: 13px 14px;
+    }
+
+    #screen-quiz .mc-btn .symbol {
+        flex-basis: 38px;
+        height: 38px;
+        width: 38px;
+    }
 }
