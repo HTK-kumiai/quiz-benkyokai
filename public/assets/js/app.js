@@ -791,15 +791,19 @@ function isChoiceQuestion(q) {
 function renderChoiceButtons(q) {
     const tfContainer = document.getElementById("tf-container");
     const mcContainer = document.getElementById("mc-container");
+    const mcPanel = document.getElementById("mc-panel");
+    const controlsDock = document.getElementById("quiz-controls-dock");
     if (!mcContainer) return;
     if (!isChoiceQuestion(q)) {
-        mcContainer.style.display = "none";
+        if (mcPanel) mcPanel.style.display = "none";
         mcContainer.innerHTML = "";
         if (tfContainer) tfContainer.style.display = "";
+        if (controlsDock) controlsDock.classList.remove("mc-mode");
         return;
     }
     if (tfContainer) tfContainer.style.display = "none";
-    mcContainer.style.display = "";
+    if (mcPanel) mcPanel.style.display = "";
+    if (controlsDock) controlsDock.classList.add("mc-mode");
     mcContainer.innerHTML = "";
     q.choices.forEach((choice, idx) => {
         const btn = document.createElement("button");

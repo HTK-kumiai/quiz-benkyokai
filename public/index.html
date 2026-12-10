@@ -183,9 +183,17 @@
                         <div class="meaning" id="meaning"></div>
                     </section>
 
+                    <!-- Pilihan ganda mengikuti alur isi soal, tidak ikut dock fixed -->
+                    <section class="quiz-content-panel answer-panel" id="mc-panel" style="display:none" aria-labelledby="answer-panel-label">
+                        <div class="answer-panel-header">
+                            <span class="quiz-panel-label" id="answer-panel-label">PILIHAN JAWABAN</span>
+                            <span class="answer-panel-hint">Klik salah satu jawaban</span>
+                        </div>
+                        <div class="mc-list" id="mc-container"></div>
+                    </section>
+
                     <!-- Kontrol kuis fixed di bawah layar -->
-                    <div class="quiz-controls-dock">
-                        <div class="choice-container" id="mc-container" style="display:none"></div>
+                    <div class="quiz-controls-dock" id="quiz-controls-dock">
                         <div class="choice-container" id="tf-container">
                             <button class="choice-btn" id="btn-true" onclick="selectAnswer('○')">
                                 <span class="symbol">○</span>
