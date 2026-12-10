@@ -111,21 +111,23 @@
                             <div class="config-title-group">
                                 <span class="config-eyebrow">LANGKAH 01</span>
                                 <h2 id="config-cat-title">🍱 惣菜製造業</h2>
-                                <p>Pilih tingkatan ujian yang ingin Anda pelajari.</p>
+                                <p>Klik salah satu level di bawah ini untuk lanjut memilih tahun soal.</p>
                             </div>
                             <button class="btn-change-cat" onclick="backToCategories()">← Ganti Bidang</button>
                         </div>
 
-                        <div class="section-label"><span>Pilih Tingkatan / Level Ujian</span></div>
+                        <div class="section-label"><span>Pilih salah satu level</span></div>
                         <div class="level-grid">
-                            <div class="level-option selected" id="opt-level-shokyu" role="button" tabindex="0" onclick="selectLevel('shokyu')" onkeydown="if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); selectLevel('shokyu'); }">
-                                <div class="level-badge">🔰 初級 (Shokyu)</div>
-                                <div class="level-desc">Tingkat Dasar (Ujian Evaluasi Tahun ke-1 / Magang 1 ke 2)</div>
-                            </div>
-                            <div class="level-option" id="opt-level-senmonkyu" role="button" tabindex="0" onclick="selectLevel('senmonkyu')" onkeydown="if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); selectLevel('senmonkyu'); }">
-                                <div class="level-badge">⭐ 専門級 (Senmonkyu)</div>
-                                <div class="level-desc">Tingkat Menengah / Spesialis (Ujian Tahun ke-3 / Tokutei Ginou)</div>
-                            </div>
+                            <button class="level-option" id="opt-level-shokyu" type="button" aria-label="Pilih level Shokyu" onclick="selectLevel('shokyu')">
+                                <span class="level-badge">🔰 初級 (Shokyu)</span>
+                                <span class="level-desc">Tingkat Dasar (Ujian Evaluasi Tahun ke-1 / Magang 1 ke 2)</span>
+                                <span class="level-action">Pilih level ini <span aria-hidden="true">→</span></span>
+                            </button>
+                            <button class="level-option" id="opt-level-senmonkyu" type="button" aria-label="Pilih level Senmonkyu" onclick="selectLevel('senmonkyu')">
+                                <span class="level-badge">⭐ 専門級 (Senmonkyu)</span>
+                                <span class="level-desc">Tingkat Menengah / Spesialis (Ujian Tahun ke-3 / Tokutei Ginou)</span>
+                                <span class="level-action">Pilih level ini <span aria-hidden="true">→</span></span>
+                            </button>
                         </div>
 
                     </div>
@@ -135,12 +137,12 @@
                             <div class="config-title-group">
                                 <span class="config-eyebrow">LANGKAH 02</span>
                                 <h2>Pilih Tahun Soal</h2>
-                                <p>Pilih periode ujian yang ingin Anda gunakan untuk latihan.</p>
+                                <p>Klik salah satu tahun di bawah ini, kuis akan langsung dimulai.</p>
                             </div>
                             <button class="btn-change-cat" onclick="showLevelStep()">← Kembali</button>
                         </div>
 
-                        <div class="year-list" id="year-options-container" role="radiogroup" aria-label="Pilih tahun soal"></div>
+                        <div class="year-list" id="year-options-container" aria-label="Pilih tahun soal"></div>
 
                         <div class="config-summary">
                             <span class="summary-text">Tersedia: <span class="summary-count" id="config-question-count">0 Soal</span></span>

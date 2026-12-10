@@ -376,16 +376,9 @@ function showYearStep() {
 }
 
 function renderLevelOptions() {
-    const optShokyu = document.getElementById("opt-level-shokyu");
-    const optSenmon = document.getElementById("opt-level-senmonkyu");
-
-    if (selectedLevel === "shokyu") {
-        optShokyu.classList.add("selected");
-        optSenmon.classList.remove("selected");
-    } else {
-        optSenmon.classList.add("selected");
-        optShokyu.classList.remove("selected");
-    }
+    // Level langsung lanjut saat diklik, jadi tidak ada pilihan awal yang ditandai.
+    document.getElementById("opt-level-shokyu").classList.remove("selected");
+    document.getElementById("opt-level-senmonkyu").classList.remove("selected");
 }
 
 function questionSetKey(q) {
@@ -417,10 +410,8 @@ function renderYearOptions() {
 
     const allOption = document.createElement("button");
     allOption.type = "button";
-    allOption.className = "year-option" + (selectedYear === "all" ? " selected" : "");
-    allOption.setAttribute("role", "radio");
-    allOption.setAttribute("aria-checked", String(selectedYear === "all"));
-    allOption.innerHTML = `<span class="year-option-mark">🌟</span><span><strong>Semua Tahun</strong><small>${levelQuestions.length} soal tersedia</small></span>`;
+    allOption.className = "year-option";
+    allOption.innerHTML = `<span class="year-option-mark">🌟</span><span class="year-option-text"><strong>Semua Tahun</strong><small>${levelQuestions.length} soal tersedia</small></span><span class="year-option-action">Mulai <span aria-hidden="true">→</span></span>`;
     allOption.onclick = () => selectYear("all");
     container.appendChild(allOption);
 
@@ -428,10 +419,8 @@ function renderYearOptions() {
         const count = levelQuestions.filter((q) => questionSetKey(q) === yr).length;
         const option = document.createElement("button");
         option.type = "button";
-        option.className = "year-option" + (selectedYear === yr ? " selected" : "");
-        option.setAttribute("role", "radio");
-        option.setAttribute("aria-checked", String(selectedYear === yr));
-        option.innerHTML = `<span class="year-option-mark">📅</span><span><strong>Tahun ${yr}</strong><small>${count} soal tersedia</small></span>`;
+        option.className = "year-option";
+        option.innerHTML = `<span class="year-option-mark">📅</span><span class="year-option-text"><strong>Tahun ${yr}</strong><small>${count} soal tersedia</small></span><span class="year-option-action">Mulai <span aria-hidden="true">→</span></span>`;
         option.onclick = () => selectYear(yr);
         container.appendChild(option);
     });
