@@ -360,8 +360,7 @@ function selectLevel(level) {
     selectedLevel = level;
     selectedYear = "all";
     renderLevelOptions();
-    renderYearOptions();
-    updateConfigSummary();
+    showYearStep();
 }
 
 function showLevelStep() {
@@ -442,13 +441,13 @@ function selectYear(yr) {
     selectedYear = yr;
     renderYearOptions();
     updateConfigSummary();
+    if (getFilteredQuestions().length > 0) launchQuiz();
 }
 
 function updateConfigSummary() {
     const matched = getFilteredQuestions();
     const countEl = document.getElementById("config-question-count");
     const detailEl = document.getElementById("config-summary-detail");
-    const btnLaunch = document.getElementById("btn-start-quiz");
 
     countEl.textContent = matched.length + " Soal";
 
@@ -458,11 +457,7 @@ function updateConfigSummary() {
     detailEl.textContent = `${levelText} • ${yearText} • ${sessionText}`;
 
     if (matched.length === 0) {
-        btnLaunch.disabled = true;
-        btnLaunch.textContent = "Belum Ada Soal untuk Kriteria Ini";
-    } else {
-        btnLaunch.disabled = false;
-        btnLaunch.innerHTML = `🚀 Mulai Latihan Kuis (${matched.length} Soal) &rarr;`;
+        detailEl.textContent = `${levelText} • ${yearText} • Belum ada soal untuk kriteria ini`;
     }
 }
 
@@ -549,13 +544,69 @@ function updateScoreStats() {
     if (statWrong) statWrong.textContent = "Salah: " + wrongCount;
 }
 
+// Senmonkyu: cara baca ditampilkan hiragana, bukan romaji (ujian aslinya tanpa romaji).
+const ROMAJI_KANA = {
+    kya:"きゃ",kyu:"きゅ",kyo:"きょ",sha:"しゃ",shu:"しゅ",sho:"しょ",cha:"ちゃ",chu:"ちゅ",cho:"ちょ",
+    nya:"にゃ",nyu:"にゅ",nyo:"にょ",hya:"ひゃ",hyu:"ひゅ",hyo:"ひょ",mya:"みゃ",myu:"みゅ",myo:"みょ",
+    rya:"りゃ",ryu:"りゅ",ryo:"りょ",gya:"ぎゃ",gyu:"ぎゅ",gyo:"ぎょ",ja:"じゃ",ju:"じゅ",jo:"じょ",
+    jya:"じゃ",jyu:"じゅ",jyo:"じょ",bya:"びゃ",byu:"びゅ",byo:"びょ",pya:"ぴゃ",pyu:"ぴゅ",pyo:"ぴょ",
+    shi:"し",chi:"ち",tsu:"つ",she:"しぇ",che:"ちぇ",je:"じぇ",fa:"ふぁ",fi:"ふぃ",fe:"ふぇ",fo:"ふぉ",di:"でぃ",ti:"てぃ",wi:"うぃ",we:"うぇ",
+    ka:"か",ki:"き",ku:"く",ke:"け",ko:"こ",sa:"さ",su:"す",se:"せ",so:"そ",
+    ta:"た",te:"て",to:"と",na:"な",ni:"に",nu:"ぬ",ne:"ね",no:"の",
+    ha:"は",hi:"ひ",fu:"ふ",hu:"ふ",he:"へ",ho:"ほ",ma:"ま",mi:"み",mu:"む",me:"め",mo:"も",
+    ya:"や",yu:"ゆ",yo:"よ",ra:"ら",ri:"り",ru:"る",re:"れ",ro:"ろ",wa:"わ",wo:"を",
+    ga:"が",gi:"ぎ",gu:"ぐ",ge:"げ",go:"ご",za:"ざ",ji:"じ",zu:"ず",ze:"ぜ",zo:"ぞ",
+    da:"だ",de:"で",do:"ど",ba:"ば",bi:"び",bu:"ぶ",be:"べ",bo:"ぼ",pa:"ぱ",pi:"ぴ",pu:"ぷ",pe:"ぺ",po:"ぽ",
+    a:"あ",i:"い",u:"う",e:"え",o:"お",
+};
+function romajiWordToKana(word) {
+    let out = "";
+    let i = 0;
+    const w = word.toLowerCase();
+    while (i < w.length) {
+        const c = w[i];
+        if (!/[a-z]/.test(c)) { out += c; i++; continue; }
+        // sokuon: konsonan ganda (kecuali n)
+        if (c === w[i + 1] && !"aiueon".includes(c)) { out += "っ"; i++; continue; }
+        if (c === "t" && w.slice(i + 1, i + 3) === "ch") { out += "っ"; i++; continue; }
+        if (c === "'") { i++; continue; }
+        if (c === "n" && (i + 1 >= w.length || !"aiueoy".includes(w[i + 1]))) { out += "ん"; i++; continue; }
+        let matched = false;
+        for (const len of [3, 2, 1]) {
+            const part = w.slice(i, i + len);
+            if (ROMAJI_KANA[part]) { out += ROMAJI_KANA[part]; i += len; matched = true; break; }
+        }
+        if (!matched) { out += c; i++; }
+    }
+    return out;
+}
+function readingForDisplay(q) {
+    if (!q.reading) return "";
+    if (q.level !== "senmonkyu") return q.reading;
+    return q.reading.split(/\s+/).map((token) => {
+        const m = token.match(/^([^A-Za-z]*)([A-Za-z][A-Za-z']*)([^A-Za-z]*)$/);
+        if (!m) return token;
+        const [, pre, word, post] = m;
+        const lower = word.toLowerCase();
+        // partikel ditulis sesuai ejaan aslinya
+        if (lower === "wa" || lower === "ha") return pre + "は" + post;
+        if (lower === "wo") return pre + "を" + post;
+        if (lower === "e") return pre + "へ" + post;
+        if (/^[A-Z]{1,4}$/.test(word)) {
+            const letters = {a:"エー",b:"ビー",c:"シー",d:"ディー",e:"イー",f:"エフ",g:"ジー",h:"エイチ",i:"アイ",j:"ジェー",k:"ケー",l:"エル",m:"エム",n:"エヌ",o:"オー",p:"ピー",q:"キュー",r:"アール",s:"エス",t:"ティー",u:"ユー",v:"ブイ",w:"ダブリュー",x:"エックス",y:"ワイ",z:"ゼット"};
+            return pre + [...lower].map((ch) => letters[ch]).join("") + post;
+        }
+        return pre + romajiWordToKana(word) + post;
+    }).join(" ");
+}
+
 function render() {
     const q = allQuestions.find((x) => x.id === history[position]);
     if (!q) return;
 
     document.getElementById("meta").textContent = `Soal #${q.id} ${questionSetKey(q) ? `(${questionSetKey(q)})` : ""}`;
     document.getElementById("question").textContent = q.question;
-    document.getElementById("reading").textContent = q.reading || "";
+    document.getElementById("reading").textContent = readingForDisplay(q);
     const meaning = document.getElementById("meaning");
     if (meaning) meaning.textContent = q.translation || "Terjemahan belum tersedia.";
 
