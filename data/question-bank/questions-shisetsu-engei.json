@@ -2271,8 +2271,8 @@
     "reading": "Nouyaku no nokori no ryou ga sukunaku natta toki wa, chiisana bin ni utsushikaemasu.",
     "translation": "Ketika jumlah sisa pestisida sedikit, pindahkan ke botol yang kecil.",
     "image": "",
-    "answer": "○",
-    "explanation": "Kalau sisa pestisida tinggal sedikit, pindahkan ke botol yang lebih kecil."
+    "answer": "×",
+    "explanation": "Pestisida harus tetap disimpan di wadah aslinya yang berlabel. Memindahkannya ke botol lain berbahaya karena labelnya hilang dan bisa tertukar dengan minuman atau makanan."
   },
   {
     "id": 189,
